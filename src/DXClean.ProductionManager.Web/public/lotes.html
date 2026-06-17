@@ -12,13 +12,13 @@
     <div class="main">
       <div class="topbar">
         <button type="button" id="menu-toggle" class="menu-btn" aria-label="Abrir menú">☰</button>
-        <strong>Producción</strong>
+        <nav id="breadcrumb" class="breadcrumb" aria-label="Ubicación"></nav>
       </div>
 
       <header class="page-header page-toolbar">
         <div>
-          <h1>Lotes de producción</h1>
-          <p>Cree órdenes de pesaje al instante. El preview se actualiza automáticamente.</p>
+          <h1>Producción activa</h1>
+          <p>Cree e imprima en un paso. Clic en fila expande acciones · doble clic en planificado imprime · <kbd>P</kbd> imprimir primer lote.</p>
         </div>
       </header>
 
@@ -37,15 +37,15 @@
           </div>
           <div class="litros-presets" id="litros-presets">
             <span class="litros-presets__label">Rápido:</span>
-            <button type="button" class="btn btn--ghost btn--sm preset-litros" data-litros="100">100 L</button>
-            <button type="button" class="btn btn--ghost btn--sm preset-litros" data-litros="500">500 L</button>
-            <button type="button" class="btn btn--ghost btn--sm preset-litros" data-litros="1000">1000 L</button>
+            <button type="button" class="btn btn--ghost btn--sm preset-litros btn-touch" data-litros="100">100 L</button>
+            <button type="button" class="btn btn--ghost btn--sm preset-litros btn-touch" data-litros="500">500 L</button>
+            <button type="button" class="btn btn--ghost btn--sm preset-litros btn-touch" data-litros="1000">1000 L</button>
           </div>
           <div id="stock-alert" hidden class="context-box stock-alert"></div>
           <div id="pesaje-preview" class="pesaje-preview"><p class="hint">Seleccione producto y litros para ver el pesaje.</p></div>
           <div class="btn-group">
-            <button type="button" class="btn btn--primary" id="btn-lote-crear" disabled>Crear lote</button>
-            <button type="button" class="btn btn--secondary" id="btn-lote-crear-print" disabled>Crear e imprimir</button>
+            <button type="button" class="btn btn--primary btn-touch" id="btn-lote-primary" disabled>Crear e imprimir</button>
+            <button type="button" class="btn btn--ghost btn-touch" id="btn-lote-secondary" disabled>Solo crear</button>
           </div>
         </div>
       </section>
@@ -64,9 +64,11 @@
   <script src="js/api.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/app-core.js"></script>
+  <script src="js/ops-shared.js"></script>
   <script src="js/formula-calc.js"></script>
   <script src="js/catalog.js"></script>
   <script src="js/layout.js"></script>
   <script src="js/lotes.js"></script>
 </body>
 </html>
+

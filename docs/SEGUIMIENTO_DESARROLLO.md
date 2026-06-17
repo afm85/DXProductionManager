@@ -95,7 +95,7 @@ Copiar y rellenar al cerrar cada fase:
 | 4.0 | Frontend web HTML/JS (4 páginas) | ✅ Completada | 2026-06-17 |
 | 5.0 | Testing (9 tests: dominio, aplicación, integración E2E) | ✅ Completada | 2026-06-17 |
 | 6.0 | Despliegue Docker completo (API + Web + PostgreSQL) | ✅ Completada | 2026-06-17 |
-| 6.1 | Seed masivo Excel (72 MP, 15 fórmulas) + migración extendida producto | ✅ Completada | 2026-06-17 |
+| **8.4** | UX operador v1.1 (cola unificada, pipeline producción, dialogs, compacto) | ✅ Completada | 2026-06-17 |
 
 Detalle histórico de etapas 1–6: [STAGES.md](STAGES.md)
 
@@ -274,6 +274,8 @@ movimientos_inventario
 
 ---
 
+---
+
 ### Fase 8.3 — Reportes PDF de trazabilidad
 
 | Campo | Detalle |
@@ -291,6 +293,33 @@ movimientos_inventario
 - [ ] Botón de descarga en UI de lotes finalizados
 
 **Opciones técnicas a evaluar (Arquitecto):** QuestPDF, iTextSharp, DinkToPdf
+
+---
+
+#### Verificación de cierre — Fase 8.4
+- **Fecha:** 2026-06-17
+- **Responsable:** Implementación UX v1.1
+- **Build Release:** ✅
+- **Tests:** 9/9 passing
+- **Docker compose:** pendiente verificación manual
+- **Notas:** Cola unificada en Inicio, pipeline producción, dialogs secundarios, ajustes rápidos inventario, fórmulas con pestañas
+- **Commit / PR:** pendiente integración usuario
+
+---
+
+### Fase 8.5 — Pulido UX post-feedback (opcional)
+
+| Campo | Detalle |
+|-------|---------|
+| **Estado** | 🔲 Pendiente |
+| **Prioridad** | Baja |
+| **Líder** | Experto UX |
+
+**Entregables propuestos:**
+
+- [ ] Modo solo lectura en planta (requiere Fase 7.0 roles)
+- [ ] Tutorial contextual primera visita por módulo
+- [ ] Métricas de tiempo por operación en dashboard
 
 ---
 

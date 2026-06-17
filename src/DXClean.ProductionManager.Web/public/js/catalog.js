@@ -1,4 +1,4 @@
-/** Tabla de catálogo reutilizable: búsqueda, chips, orden, acciones por fila. */
+/** Tabla de catálogo reutilizable: búsqueda, chips, orden, acciones, filas expandibles. */
 const DXCleanCatalog = (() => {
   function flattenSearch(item, columns) {
     return columns.map(col => {
@@ -16,6 +16,7 @@ const DXCleanCatalog = (() => {
     let sortKey = config.defaultSort?.key ?? null;
     let sortDir = config.defaultSort?.dir ?? 'asc';
     let activeChip = config.defaultChip ?? 'all';
+    let expandedId = null;
 
     const chipsHtml = config.filters?.length
       ? `<div class="catalog__chips" role="toolbar" aria-label="Filtros">
@@ -32,7 +33,8 @@ const DXCleanCatalog = (() => {
           </div>
           <div class="catalog__meta">
             <span class="catalog__count"></span>
-            ${config.onAdd ? `<button type="button" class="btn btn--primary btn--sm catalog__add" title="Atajo: N">${DXCleanUI.escapeHtml(config.addLabel || '+ Nuevo')}</button>` : ''}
+            ${config.compactToggle ? `<button type="button" class="btn btn--ghost btn--sm catalog__compact" title="Vista compacta">▤</button>` : ''}
+            ${config.onAdd ? `<button type="button" class="btn btn--primary btn--sm catalog__add btn-touch" title="Atajo: N">${DXCleanUI.escapeHtml(config.addLabel || '+ Nuevo')}</button>` : ''}
           </div>
         </div>
         ${chipsHtml}
@@ -45,6 +47,7 @@ const DXCleanCatalog = (() => {
         <div class="catalog__empty" hidden></div>
       </div>`;
 
+    const catalogRoot = el.querySelector('.catalog');
     const searchInput = el.querySelector('.catalog__search');
     const tbody = el.querySelector('tbody');
     const thead = el.querySelector('thead tr');
@@ -52,6 +55,8 @@ const DXCleanCatalog = (() => {
     const emptyEl = el.querySelector('.catalog__empty');
     const tableWrap = el.querySelector('.catalog__table-wrap');
     const chipsEl = el.querySelector('.catalog__chips');
+
+    DXCleanApp.initCompactMode(catalogRoot);
 
     config.columns.forEach(col => {
       const th = document.createElement('th');
@@ -84,6 +89,10 @@ const DXCleanCatalog = (() => {
     chipsEl?.querySelectorAll('.catalog__chip').forEach(btn => {
       btn.onclick = () => setChip(btn.dataset.chip);
     });
+
+    if (config.defaultChip && config.defaultChip !== 'all') {
+      setTimeout(() => { searchInput.focus(); searchInput.select(); }, 300);
+    }
 
     function toggleSort(key) {
       if (sortKey === key) sortDir = sortDir === 'asc' ? 'desc' : 'asc';
@@ -125,6 +134,23 @@ const DXCleanCatalog = (() => {
       render();
     }
 
+    function renderExpandPanel(item) {
+      if (!config.renderExpand) return '';
+      const id = item[config.idKey || 'id'];
+      if (expandedId !== id) return '';
+      const colSpan = config.columns.length + (config.actions?.length ? 1 : 0);
+      return `<tr class="catalog__expand-row" data-expand-for="${id}">
+        <td colspan="${colSpan}">${config.renderExpand(item, api)}</td>
+      </tr>`;
+    }
+
+    const api = {
+      collapse() { expandedId = null; render(); },
+      expand(id) { expandedId = id; render(); },
+      getExpandedId: () => expandedId,
+      refresh: applyFilter
+    };
+
     function render() {
       countEl.textContent = filtered.length === allData.length
         ? `${allData.length} registro${allData.length !== 1 ? 's' : ''}`
@@ -138,7 +164,7 @@ const DXCleanCatalog = (() => {
             config.emptyIcon || '📋',
             config.emptyTitle || 'Sin registros',
             config.emptyDesc || '',
-            config.onAdd ? `<button type="button" class="btn btn--primary catalog__add-empty">${DXCleanUI.escapeHtml(config.addLabel || '+ Nuevo')}</button>` : ''
+            config.onAdd ? `<button type="button" class="btn btn--primary catalog__add-empty btn-touch">${DXCleanUI.escapeHtml(config.addLabel || '+ Nuevo')}</button>` : ''
           );
           emptyEl.querySelector('.catalog__add-empty')?.addEventListener('click', () => config.onAdd?.());
         } else {
@@ -163,11 +189,13 @@ const DXCleanCatalog = (() => {
               if (act.visible && !act.visible(item)) return '';
               const cls = [act.danger ? 'row-actions__btn--danger' : '', act.primary ? 'row-actions__btn--primary' : ''].filter(Boolean).join(' ');
               const label = act.label || act.icon || '';
-              return `<button type="button" class="btn btn--ghost btn--sm row-actions__btn ${cls}" title="${DXCleanUI.escapeAttr(act.title || act.label || '')}" aria-label="${DXCleanUI.escapeAttr(act.title || act.label || '')}" data-action="${act.id}" data-id="${id}">${label}</button>`;
+              return `<button type="button" class="btn btn--ghost btn--sm row-actions__btn btn-touch ${cls}" title="${DXCleanUI.escapeAttr(act.title || act.label || '')}" aria-label="${DXCleanUI.escapeAttr(act.title || act.label || '')}" data-action="${act.id}" data-id="${id}">${label}</button>`;
             }).join('')}</div></td>`
           : '';
 
-        return `<tr class="${rowCls}" data-id="${id}">${cells}${actions}</tr>`;
+        const expanded = expandedId === id;
+        const rowClsFull = [rowCls, expanded ? 'catalog__row-expanded' : ''].filter(Boolean).join(' ');
+        return `<tr class="${rowClsFull}" data-id="${id}">${cells}${actions}</tr>${renderExpandPanel(item)}`;
       }).join('');
 
       tbody.querySelectorAll('[data-action]').forEach(btn => {
@@ -178,18 +206,29 @@ const DXCleanCatalog = (() => {
         };
       });
 
-      if (config.onRowClick) {
-        tbody.querySelectorAll('tr').forEach(tr => {
+    if (config.renderExpand) {
+      config.bindExpand?.(tbody, api);
+    }
+
+      if (config.onRowClick || config.onRowDblClick) {
+        tbody.querySelectorAll('tr[data-id]').forEach(tr => {
           tr.classList.add('catalog__row-clickable');
           tr.ondblclick = (ev) => {
-            if (ev.target.closest('.row-actions')) return;
+            if (ev.target.closest('.row-actions, .catalog__expand-panel')) return;
             const item = allData.find(x => x[config.idKey || 'id'] === +tr.dataset.id);
-            config.onRowDblClick?.(item) ?? config.onRowClick(item);
+            if (config.onRowDblClick) config.onRowDblClick(item);
+            else if (item.estado === 1) config.onDblClickPrint?.(item);
           };
           tr.onclick = (ev) => {
-            if (ev.target.closest('.row-actions')) return;
+            if (ev.target.closest('.row-actions, .catalog__expand-panel')) return;
             const item = allData.find(x => x[config.idKey || 'id'] === +tr.dataset.id);
-            config.onRowClick(item);
+            const id = item[config.idKey || 'id'];
+            if (config.renderExpand && config.shouldExpand?.(item)) {
+              expandedId = expandedId === id ? null : id;
+              render();
+              return;
+            }
+            config.onRowClick?.(item);
           };
         });
       }
@@ -197,6 +236,9 @@ const DXCleanCatalog = (() => {
 
     searchInput.addEventListener('input', DXCleanUI.debounce(applyFilter, 180));
     el.querySelector('.catalog__add')?.addEventListener('click', () => config.onAdd?.());
+    el.querySelector('.catalog__compact')?.addEventListener('click', () => {
+      DXCleanApp.toggleCompactMode(catalogRoot);
+    });
 
     if (config.defaultSort?.key) toggleSort(config.defaultSort.key);
 
@@ -207,7 +249,8 @@ const DXCleanCatalog = (() => {
       clearSearch() { searchInput.value = ''; applyFilter(); },
       setChip,
       focusSearch() { searchInput.focus(); searchInput.select(); },
-      getSearchInput: () => searchInput
+      getSearchInput: () => searchInput,
+      collapseExpand: () => { expandedId = null; render(); }
     };
   }
 

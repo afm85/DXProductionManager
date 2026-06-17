@@ -1,90 +1,65 @@
-document.addEventListener('DOMContentLoaded', async () => {
-  try {
-    const [materias, productos, lotes] = await Promise.all([
-      DXCleanApi.getMateriasPrimas(),
-      DXCleanApi.getProductos(),
-      DXCleanApi.getLotes()
-    ]);
-
-    const alertas = materias.filter(m => m.requiereReabastecimiento);
-    const enProceso = lotes.filter(l => l.estado === 2);
-    const planificados = lotes.filter(l => l.estado === 1);
-
-    document.getElementById('stat-materias').textContent = materias.length;
-    document.getElementById('stat-productos').textContent = productos.length;
-    document.getElementById('stat-lotes').textContent = enProceso.length;
-
-    if (alertas.length) {
-      document.getElementById('stat-link-materias').href = 'materias-primas.html?stock=bajo';
-    }
-
-    const pendientes = [];
-    planificados.forEach(l => {
-      pendientes.push({
-        icon: '📋',
-        title: `${l.codigoLote} — ${l.productoNombre}`,
-        desc: `${DXCleanUI.fmt(l.litrosDeseados)} L · listo para iniciar`,
-        actions: [
-          { label: 'Iniciar', href: `lotes.html?lote=${l.id}`, cls: 'btn--warning btn--sm' },
-          { label: 'Imprimir', href: `lotes.html?lote=${l.id}&print=1`, cls: 'btn--ghost btn--sm' }
-        ]
-      });
-    });
-    enProceso.forEach(l => {
-      pendientes.push({
-        icon: '⚙️',
-        title: `${l.codigoLote} — ${l.productoNombre}`,
-        desc: `${DXCleanUI.fmt(l.litrosDeseados)} L · en producción, pendiente de cierre`,
-        actions: [
-          { label: 'Cerrar', href: `lotes.html?lote=${l.id}`, cls: 'btn--success btn--sm' }
-        ]
-      });
-    });
-    alertas.forEach(m => {
-      const faltante = Math.max(0, m.puntoReorden - m.stockActualKg);
-      const sugerido = Math.ceil(faltante + m.puntoReorden);
-      pendientes.push({
-        icon: '📦',
-        title: m.nombre,
-        desc: `Stock ${DXCleanUI.fmt(m.stockActualKg)} Kg · reorden ${DXCleanUI.fmt(m.puntoReorden)} Kg`,
-        actions: [
-          { label: `+${DXCleanUI.fmt(sugerido, 0)} Kg`, href: `materias-primas.html?ajustar=${m.id}&sugerido=${sugerido}`, cls: 'btn--warning btn--sm' }
-        ]
-      });
-    });
-
-    if (pendientes.length) {
-      document.getElementById('pendientes-section').hidden = false;
-      document.getElementById('pendientes-list').innerHTML = pendientes.map(p => `
-        <div class="task-row">
-          <span class="task-row__icon">${p.icon}</span>
-          <div class="task-row__body">
-            <strong>${DXCleanUI.escapeHtml(p.title)}</strong>
-            <span class="cell-sub">${DXCleanUI.escapeHtml(p.desc)}</span>
-          </div>
-          <div class="task-row__actions">${p.actions.map(a =>
-            `<a href="${a.href}" class="btn ${a.cls}">${DXCleanUI.escapeHtml(a.label)}</a>`
-          ).join('')}</div>
-        </div>`).join('');
-    }
-
-    if (alertas.length > 0) {
-      document.getElementById('alertas-section').hidden = false;
-      document.getElementById('alertas-list').innerHTML = alertas.map(m => {
-        const sugerido = Math.ceil(Math.max(0, m.puntoReorden - m.stockActualKg) + m.puntoReorden);
-        return `<div class="task-row">
-          <span class="task-row__icon">⚠</span>
-          <div class="task-row__body">
-            <strong>${DXCleanUI.escapeHtml(m.nombre)}</strong>
-            <span class="cell-sub">Stock ${DXCleanUI.fmt(m.stockActualKg)} Kg (reorden: ${DXCleanUI.fmt(m.puntoReorden)} Kg)</span>
-          </div>
-          <div class="task-row__actions">
-            <a href="materias-primas.html?ajustar=${m.id}&sugerido=${sugerido}" class="btn btn--warning btn--sm">Ajustar stock</a>
-          </div>
-        </div>`;
-      }).join('');
-    }
-  } catch (e) {
-    DXCleanUI.toast('No se pudo conectar con el servidor. Verifique que la API esté activa.', 'error');
-  }
-});
+document.addEventListener('DOMContentLoaded', async () => {
+  const queueEl = document.getElementById('task-queue');
+  const statsSection = document.getElementById('stats-grid');
+  const contextualEl = document.getElementById('contextual-actions');
+
+  try {
+    const [materias, productos, lotes] = await Promise.all([
+      DXCleanApi.getMateriasPrimas(),
+      DXCleanApi.getProductos(),
+      DXCleanApi.getLotes()
+    ]);
+
+    const enProceso = lotes.filter(l => l.estado === 2);
+    const planificados = lotes.filter(l => l.estado === 1);
+    const alertas = materias.filter(m => m.requiereReabastecimiento);
+    const tasks = DXCleanOps.priorityTasks(lotes, materias);
+
+    document.getElementById('stat-materias').textContent = materias.length;
+    document.getElementById('stat-productos').textContent = productos.length;
+    document.getElementById('stat-lotes').textContent = enProceso.length;
+
+    const statMaterias = document.getElementById('stat-link-materias');
+    statMaterias.href = alertas.length ? 'materias-primas.html?stock=bajo' : 'materias-primas.html';
+    statMaterias.querySelector('.stat-card__label').innerHTML = alertas.length
+      ? `Materias primas <span class="stat-card__hint">${alertas.length} bajo stock</span>`
+      : 'Materias primas';
+
+    document.getElementById('stat-link-lotes').querySelector('.stat-card__label').innerHTML = enProceso.length
+      ? `En proceso <span class="stat-card__hint">${enProceso.length} activo${enProceso.length !== 1 ? 's' : ''}</span>`
+      : 'Lotes en proceso';
+
+    if (tasks.length) {
+      document.getElementById('queue-section').hidden = false;
+      queueEl.innerHTML = DXCleanOps.renderTaskQueue(tasks);
+      DXCleanOps.bindTaskRow(queueEl, refreshDashboard);
+    }
+
+    if (contextualEl) {
+      const topProduct = productos[0];
+      const lastProdId = DXCleanApp.storageGet('lastProductoId');
+      const prod = productos.find(p => p.id === lastProdId) || topProduct;
+      if (prod) {
+        contextualEl.innerHTML = `
+          <a href="${DXCleanApp.buildUrl('lotes.html', { crear: prod.id, litros: DXCleanApp.storageGet('lastLitros', 100) })}" class="workflow-card workflow-card--compact">
+            <span class="workflow-card__step">⚖</span>
+            <h3>Producir ${DXCleanUI.escapeHtml(prod.nombre)}</h3>
+            <p>Último volumen: ${DXCleanUI.fmtPlant(DXCleanApp.storageGet('lastLitros', 100))} L</p>
+          </a>
+          <a href="materias-primas.html?nuevo=1" class="workflow-card workflow-card--compact">
+            <span class="workflow-card__step">+</span>
+            <h3>Nueva materia prima</h3>
+            <p>Registro rápido de insumo</p>
+          </a>`;
+      }
+    }
+
+    DXCleanApp.showPageTip('inicio', 'Cola unificada: complete acciones aquí sin cambiar de página.');
+  } catch (e) {
+    DXCleanUI.toast('No se pudo conectar con el servidor. Verifique que la API esté activa.', 'error');
+  }
+
+  async function refreshDashboard() {
+    window.location.reload();
+  }
+});

@@ -33,23 +33,15 @@ document.addEventListener('DOMContentLoaded', () => {
       materias = await DXCleanApi.getMateriasPrimas();
 
       catalog = DXCleanCatalog.create('catalog-formulas', {
-
-        searchPlaceholder: 'Buscar producto, ingrediente, %… (/)',
-
+        searchPlaceholder: 'Buscar producto, ingrediente… (/)',
         addLabel: '+ Nueva fórmula',
-
+        compactToggle: true,
         emptyIcon: '🧪',
-
         emptyTitle: 'Sin fórmulas',
-
         emptyDesc: 'Cree la primera fórmula de producto.',
-
         defaultSort: { key: 'nombre', dir: 'asc' },
-
         onAdd: () => openDetail(null, 'edit'),
-
         onRowClick: (p) => openDetail(p, 'view'),
-
         onRowDblClick: (p) => openDetail(p, 'edit'),
 
         filterFn: (p, q) => {
@@ -129,11 +121,11 @@ document.addEventListener('DOMContentLoaded', () => {
       await cargar();
 
       handleDeepLinks();
+      DXCleanApp.renderBreadcrumb();
+      DXCleanApp.showPageTip('formulas', 'Clic: resumen · Doble clic o E: editar receta.');
 
       DXCleanApp.registerShortcuts({ e: () => {
-
         if (currentProduct && drawerMode === 'view') openDetail(currentProduct, 'edit');
-
       }});
 
     } catch (e) {
@@ -209,29 +201,87 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   function renderViewerDrawer(p) {
+    currentProduct = p;
+    drawerMode = 'view';
+    editId = p.id;
+
+    const sumaOk = Math.abs(p.sumaPorcentajes - 100) < 0.01;
+    const meterCls = sumaOk ? 'percent-meter--ok' : 'percent-meter--bad';
 
     DXCleanUI.openDrawer({
-
       title: p.nombre,
-
       wide: true,
-
-      bodyHtml: renderDetalleHtml(p),
-
+      tabs: [
+        { id: 'resumen', label: 'Resumen' },
+        { id: 'proc', label: 'Fabricación' },
+        { id: 'precios', label: 'Precios' }
+      ],
+      bodyHtml: DXCleanUI.renderDrawerTabs([
+        { id: 'resumen', html: renderResumenTab(p) },
+        { id: 'proc', html: renderProcTab(p) },
+        { id: 'precios', html: renderPreciosTab(p) }
+      ]),
       footerHtml: `
-
+        <div class="percent-meter ${meterCls}" style="flex:1;text-align:left;margin:0">
+          Σ ${DXCleanUI.fmtPlant(p.sumaPorcentajes)}%
+        </div>
         <button type="button" class="btn btn--secondary" data-drawer-close>Cerrar</button>
-
-        <a href="${DXCleanApp.buildUrl('lotes.html', { crear: p.id, litros: DXCleanApp.storageGet('lastLitros', 100) })}" class="btn btn--warning">⚖ Producir lote</a>
-
-        <button type="button" class="btn btn--primary" id="btn-switch-edit">Editar</button>`
-
+        <a href="${DXCleanApp.buildUrl('lotes.html', { crear: p.id, litros: p.volumenReferenciaLitros || DXCleanApp.storageGet('lastLitros', 100) })}" class="btn btn--warning btn-touch">⚖ Producir</a>
+        <button type="button" class="btn btn--primary btn-touch" id="btn-switch-edit">Editar receta</button>`
     });
 
     bindDrawerClose();
-
     document.getElementById('btn-switch-edit').onclick = () => openDetail(p, 'edit');
+    setTimeout(() => {
+      document.getElementById('btn-ver-ingredientes')?.addEventListener('click', () => {
+        DXCleanUI.openDialog({
+          title: `Ingredientes — ${p.nombre}`,
+          wide: true,
+          bodyHtml: `<table class="data-table"><thead><tr><th>MP</th><th>%</th><th>g</th><th>ml</th></tr></thead><tbody>
+            ${p.ingredientes.map(i => `<tr>
+              <td>${DXCleanUI.escapeHtml(i.materiaPrimaNombre)}</td>
+              <td>${DXCleanUI.fmtPlant(i.porcentaje)}%</td>
+              <td>${DXCleanUI.fmtPlant(DXCleanFormulaCalc.cantidadG(i.porcentaje, p), 2)}</td>
+              <td>${DXCleanUI.fmtPlant(DXCleanFormulaCalc.cantidadMl(i.porcentaje, p), 2)}</td>
+            </tr>`).join('')}
+          </tbody></table>`
+        });
+      });
+    }, 0);
+  }
 
+  function renderResumenTab(p) {
+    const ing = p.ingredientes.slice(0, 6).map(i => `<tr>
+      <td>${DXCleanUI.escapeHtml(i.materiaPrimaNombre)}</td>
+      <td>${DXCleanUI.fmtPlant(i.porcentaje)}%</td>
+      <td>${DXCleanUI.fmtPlant(DXCleanFormulaCalc.cantidadG(i.porcentaje, p), 2)} g</td>
+    </tr>`).join('');
+    const more = p.ingredientes.length > 6
+      ? `<button type="button" class="btn btn--ghost btn--sm" id="btn-ver-ingredientes">Ver los ${p.ingredientes.length} ingredientes…</button>`
+      : '';
+    return `
+      <div class="ref-banner">${DXCleanFormulaCalc.refLabel(p)} · ${DXCleanUI.fmtPlant(p.densidadTeorica)} Kg/L</div>
+      ${p.descripcion ? `<p class="detail-text">${DXCleanUI.escapeHtml(p.descripcion)}</p>` : ''}
+      <table class="data-table data-table--compact"><thead><tr><th>MP</th><th>%</th><th>g</th></tr></thead>
+      <tbody>${ing}</tbody></table>
+      ${more}`;
+  }
+
+  function renderProcTab(p) {
+    if (!p.procedimientos.length) return '<p class="detail-text">Sin procedimientos. <button type="button" class="btn btn--ghost btn--sm" id="btn-add-proc-from-view">Añadir en editor…</button></p>';
+    return `<ol class="proc-list">${p.procedimientos.map(x =>
+      `<li><strong>${DXCleanUI.escapeHtml(x.proceso || `Paso ${x.paso}`)}</strong><br>${DXCleanUI.escapeHtml(x.instruccion)}</li>`
+    ).join('')}</ol>`;
+  }
+
+  function renderPreciosTab(p) {
+    if (!p.preciosPresentacion.length) return '<p class="detail-text">Sin precios configurados.</p>';
+    return `<table class="data-table"><thead><tr><th>Concepto</th><th>Costo</th><th>Precio</th></tr></thead>
+      <tbody>${p.preciosPresentacion.map(x => `<tr>
+        <td>${DXCleanUI.escapeHtml(x.concepto)}</td>
+        <td>${x.costoReferencia != null ? '$'+DXCleanUI.fmtPlant(x.costoReferencia) : '—'}</td>
+        <td>${x.precioMin != null ? '$'+DXCleanUI.fmtPlant(x.precioMin) : '—'}</td>
+      </tr>`).join('')}</tbody></table>`;
   }
 
 
@@ -261,8 +311,8 @@ document.addEventListener('DOMContentLoaded', () => {
     bindDrawerClose();
 
     bindEditorEvents();
-
     document.getElementById('btn-save-formula').onclick = guardar;
+    document.querySelector('.drawer__body')?.addEventListener('input', () => DXCleanUI.setDrawerDirty(true));
 
     document.getElementById('btn-view-mode')?.addEventListener('click', () => {
 

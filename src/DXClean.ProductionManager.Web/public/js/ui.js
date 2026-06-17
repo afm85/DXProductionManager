@@ -1,5 +1,11 @@
 const DXCleanUI = (() => {
   const fmt = (n, dec = 4) => Number(n).toLocaleString('es-MX', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const fmtPlant = (n, dec = 2) => fmt(n, dec);
+  const fmtDetail = (n) => fmt(n, 4);
+
+  let drawerEl = null;
+  let drawerDirty = false;
+  let dialogEl = null;
 
   function escapeHtml(s) {
     if (s == null) return '';
@@ -135,7 +141,7 @@ const DXCleanUI = (() => {
     </div>`;
   }
 
-  let drawerEl = null;
+  function setDrawerDirty(dirty = true) { drawerDirty = dirty; }
 
   function ensureDrawer() {
     if (drawerEl) return drawerEl;
@@ -195,6 +201,7 @@ const DXCleanUI = (() => {
 
     d.hidden = false;
     document.body.classList.add('drawer-open');
+    drawerDirty = false;
     d.querySelectorAll('[data-drawer-close]').forEach(el => { el.onclick = closeDrawer; });
     d.querySelector('.drawer__panel').focus();
   }
@@ -209,10 +216,79 @@ const DXCleanUI = (() => {
     });
   }
 
-  function closeDrawer() {
+  function closeDrawer(force = false) {
     if (!drawerEl) return;
+    if (drawerDirty && !force) {
+      openDialog({
+        title: 'Cambios sin guardar',
+        bodyHtml: '<p>¿Descartar los cambios realizados?</p>',
+        footerHtml: `
+          <button type="button" class="btn btn--secondary" data-dialog-close>Seguir editando</button>
+          <button type="button" class="btn btn--danger" id="dialog-discard">Descartar</button>`
+      });
+      document.getElementById('dialog-discard').onclick = () => {
+        drawerDirty = false;
+        closeDialog();
+        closeDrawer(true);
+      };
+      return;
+    }
     drawerEl.hidden = true;
     document.body.classList.remove('drawer-open');
+    drawerDirty = false;
+  }
+
+  function ensureDialog() {
+    if (dialogEl) return dialogEl;
+    dialogEl = document.createElement('div');
+    dialogEl.id = 'app-dialog';
+    dialogEl.className = 'dialog';
+    dialogEl.hidden = true;
+    dialogEl.innerHTML = `
+      <div class="dialog__backdrop" data-dialog-close tabindex="-1"></div>
+      <div class="dialog__panel" role="dialog" aria-modal="true">
+        <header class="dialog__header">
+          <h2 class="dialog__title"></h2>
+          <button type="button" class="btn btn--ghost btn--sm" data-dialog-close aria-label="Cerrar">✕</button>
+        </header>
+        <div class="dialog__body"></div>
+        <footer class="dialog__footer"></footer>
+      </div>`;
+    document.body.appendChild(dialogEl);
+    dialogEl.querySelectorAll('[data-dialog-close]').forEach(el => {
+      el.onclick = closeDialog;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && dialogEl && !dialogEl.hidden) closeDialog();
+    });
+    return dialogEl;
+  }
+
+  function openDialog({ title, bodyHtml, footerHtml = '', size = 'md', wide = false }) {
+    const d = ensureDialog();
+    d.querySelector('.dialog__title').textContent = title;
+    d.querySelector('.dialog__body').innerHTML = bodyHtml;
+    const footer = d.querySelector('.dialog__footer');
+    footer.innerHTML = footerHtml;
+    footer.hidden = !footerHtml;
+    const panel = d.querySelector('.dialog__panel');
+    panel.classList.toggle('dialog__panel--wide', wide);
+    panel.classList.toggle('dialog__panel--lg', size === 'lg');
+    d.hidden = false;
+    document.body.classList.add('dialog-open');
+    d.querySelectorAll('[data-dialog-close]').forEach(el => { el.onclick = closeDialog; });
+    panel.focus();
+  }
+
+  function closeDialog() {
+    if (!dialogEl) return;
+    dialogEl.hidden = true;
+    document.body.classList.remove('dialog-open');
+  }
+
+  function showLoading(el, msg = 'Calculando…') {
+    if (!el) return;
+    el.innerHTML = `<p class="hint hint--loading"><span class="spinner"></span> ${DXCleanUI.escapeHtml(msg)}</p>`;
   }
 
   function renderDrawerTabs(panels) {
@@ -222,8 +298,9 @@ const DXCleanUI = (() => {
   }
 
   return {
-    fmt, escapeHtml, escapeAttr, debounce, toast, toastUndo, setLoading, confirmAction, confirmButton,
-    renderSteps, showPanel, estadoLote, emptyState,
-    openDrawer, closeDrawer, activateDrawerTab, renderDrawerTabs
+    fmt, fmtPlant, fmtDetail, escapeHtml, escapeAttr, debounce, toast, toastUndo, setLoading,
+    confirmAction, confirmButton, renderSteps, showPanel, estadoLote, emptyState,
+    openDrawer, closeDrawer, setDrawerDirty, activateDrawerTab, renderDrawerTabs,
+    openDialog, closeDialog, showLoading
   };
 })();

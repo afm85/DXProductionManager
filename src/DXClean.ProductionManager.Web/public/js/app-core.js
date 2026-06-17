@@ -1,5 +1,12 @@
-/** Utilidades compartidas: URL, atajos, almacenamiento local. */
+/** Utilidades compartidas: URL, atajos, almacenamiento local, breadcrumbs. */
 const DXCleanApp = (() => {
+  const PAGE_LABELS = {
+    inicio: 'Inicio',
+    lotes: 'Producción',
+    materias: 'Inventario',
+    formulas: 'Fórmulas'
+  };
+
   function getParams() {
     return Object.fromEntries(new URLSearchParams(window.location.search));
   }
@@ -53,11 +60,12 @@ const DXCleanApp = (() => {
 
       if (isTyping()) return;
 
-      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && document.body.classList.contains('drawer-open')) {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
         e.preventDefault();
         const saveBtn = document.getElementById('btn-save-formula')
           || document.getElementById('mp-save')
-          || document.getElementById('mp-ajuste-btn');
+          || document.getElementById('mp-ajuste-btn')
+          || document.getElementById('btn-lote-primary');
         saveBtn?.click();
         return;
       }
@@ -74,20 +82,58 @@ const DXCleanApp = (() => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  function renderBreadcrumb(extra = []) {
+    const page = document.body.dataset.page || 'inicio';
+    const root = document.getElementById('breadcrumb');
+    if (!root) return;
+    const crumbs = [{ label: PAGE_LABELS.inicio, href: 'index.html' }];
+    if (page !== 'inicio') {
+      const label = PAGE_LABELS[page] || page;
+      const href = { lotes: 'lotes.html', materias: 'materias-primas.html', formulas: 'formulas.html' }[page];
+      if (href) crumbs.push({ label, href });
+    }
+    extra.forEach(c => crumbs.push(c));
+    root.innerHTML = crumbs.map((c, i) => {
+      const isLast = i === crumbs.length - 1;
+      if (isLast || !c.href) return `<span class="breadcrumb__current">${c.label}</span>`;
+      return `<a href="${c.href}" class="breadcrumb__link">${c.label}</a><span class="breadcrumb__sep">›</span>`;
+    }).join('');
+  }
+
+  function toggleCompactMode(catalog) {
+    const compact = !document.body.classList.contains('compact-mode');
+    document.body.classList.toggle('compact-mode', compact);
+    storageSet('compactMode', compact);
+    catalog?.classList?.toggle('catalog--compact', compact);
+    return compact;
+  }
+
+  function initCompactMode(catalogEl) {
+    if (storageGet('compactMode', false)) {
+      document.body.classList.add('compact-mode');
+      catalogEl?.classList?.add('catalog--compact');
+    }
+  }
+
+  function showPageTip(page, message) {
+    if (storageGet(`tip:${page}`, false)) return;
+    setTimeout(() => {
+      DXCleanUI.toast(message, 'info');
+      storageSet(`tip:${page}`, true);
+    }, 600);
+  }
+
   return {
-    getParams,
-    buildUrl,
-    isTyping,
-    storageGet,
-    storageSet,
-    registerShortcuts,
-    setupGlobalShortcuts,
-    scrollToEl
+    getParams, buildUrl, isTyping, storageGet, storageSet,
+    registerShortcuts, setupGlobalShortcuts, scrollToEl,
+    renderBreadcrumb, toggleCompactMode, initCompactMode, showPageTip,
+    PAGE_LABELS
   };
 })();
 
 document.addEventListener('DOMContentLoaded', () => {
   DXCleanApp.setupGlobalShortcuts();
+  DXCleanApp.renderBreadcrumb();
   DXCleanApp.registerShortcuts({
     n: () => document.querySelector('.catalog__add:not([hidden])')?.click()
   });

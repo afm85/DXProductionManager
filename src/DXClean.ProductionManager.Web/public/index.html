@@ -12,12 +12,12 @@
     <div class="main">
       <div class="topbar">
         <button type="button" id="menu-toggle" class="menu-btn" aria-label="Abrir menú">☰</button>
-        <strong>DXClean</strong>
+        <nav id="breadcrumb" class="breadcrumb" aria-label="Ubicación"></nav>
       </div>
 
       <header class="page-header">
         <h1>Centro de operaciones</h1>
-        <p>Pendientes, alertas y acceso rápido. Atajos: <kbd>/</kbd> buscar · <kbd>N</kbd> nuevo registro.</p>
+        <p>Cola priorizada del turno. Resuelva pendientes aquí — <kbd>/</kbd> buscar en catálogos · <kbd>Ctrl+↵</kbd> confirmar.</p>
       </header>
 
       <section aria-label="Resumen operativo">
@@ -37,37 +37,17 @@
         </div>
       </section>
 
-      <section id="pendientes-section" class="card" style="margin-top:1.5rem" hidden>
-        <div class="card__header">Pendientes hoy</div>
-        <div class="card__body" id="pendientes-list"></div>
+      <section id="queue-section" class="card card--queue" style="margin-top:1.5rem" hidden>
+        <div class="card__header">
+          <span>Pendientes hoy</span>
+          <span class="cell-sub">Ordenados por urgencia</span>
+        </div>
+        <div class="card__body" id="task-queue"></div>
       </section>
 
-      <section id="alertas-section" style="margin-top:1.5rem" hidden>
-        <div class="card">
-          <div class="card__header">⚠️ Alertas de reabastecimiento</div>
-          <div class="card__body" id="alertas-list"></div>
-        </div>
-      </section>
-
-      <section style="margin-top: 2rem;" aria-label="Acciones rápidas">
-        <h2 class="section-heading">Acciones rápidas</h2>
-        <div class="grid-3">
-          <a href="materias-primas.html?nuevo=1" class="workflow-card">
-            <span class="workflow-card__step">+</span>
-            <h3>Nueva materia prima</h3>
-            <p>Registrar insumo con stock inicial.</p>
-          </a>
-          <a href="formulas.html?nuevo=1" class="workflow-card">
-            <span class="workflow-card__step">+</span>
-            <h3>Nueva fórmula</h3>
-            <p>Definir receta e ingredientes al 100%.</p>
-          </a>
-          <a href="lotes.html" class="workflow-card">
-            <span class="workflow-card__step">⚖</span>
-            <h3>Producir lote</h3>
-            <p>Crear orden de pesaje e imprimir hoja.</p>
-          </a>
-        </div>
+      <section style="margin-top: 1.5rem;" aria-label="Acciones contextuales">
+        <h2 class="section-heading">Acceso rápido</h2>
+        <div class="grid-2" id="contextual-actions"></div>
       </section>
     </div>
   </div>
@@ -76,7 +56,9 @@
   <script src="js/api.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/app-core.js"></script>
+  <script src="js/ops-shared.js"></script>
   <script src="js/layout.js"></script>
   <script src="js/dashboard.js"></script>
 </body>
 </html>
+
