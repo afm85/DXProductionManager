@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventario — DXClean Production Manager</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="materias">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main">
+      <div class="topbar">
+        <button type="button" id="menu-toggle" class="menu-btn" aria-label="Abrir menú">☰</button>
+        <strong>Inventario</strong>
+      </div>
+
+      <header class="page-header page-toolbar">
+        <div>
+          <h1>Materias primas</h1>
+          <p>Catálogo de insumos con stock en kilogramos. Busque, edite o registre nuevas materias.</p>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="card__body">
+          <div id="catalog-materias"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app-core.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/materias-primas.js"></script>
+</body>
+</html>

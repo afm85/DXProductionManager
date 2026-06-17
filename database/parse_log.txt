@@ -1,0 +1,17 @@
+﻿parsed 16 products
+Detercon 15 ing: 0 precios: 2
+Desengrasante liquido Biodegrad ing: 0 precios: 0
+Desengrasante premium biodegrad ing: 0 precios: 0
+Fabuloso biodegradable ing: 0 precios: 0
+Fabuloso econ¾mico ing: 0 precios: 0
+Pinol ing: 0 precios: 0
+Suavipasta 1Kg V1 ing: 0 precios: 0
+Suavipasta 1Kg V2 ing: 0 precios: 0
+Suavizante Telas 1L ing: 0 precios: 0
+Detergente liquido Premium ing: 5 precios: 0
+Detergente liquido Economico ing: 5 precios: 0
+Cloro Domestico ing: 0 precios: 0
+Aromatizante ing: 0 precios: 0
+Otro ing: 3 precios: 0
+Jab¾n Manos ing: 3 precios: 0
+Lavatrastes Liquido ing: 5 precios: 0

@@ -1,0 +1,190 @@
+[
+  {
+    "nombre": "Detercon 15",
+    "sections": {},
+    "ingredientes_heuristica": [],
+    "precios_heuristica": {
+      "Precio Venta 6": 30.45,
+      "Precio Venta Promedio": 33.075
+    }
+  },
+  {
+    "nombre": "Desengrasante liquido Biodegrad",
+    "sections": {},
+    "ingredientes_heuristica": [],
+    "precios_heuristica": {}
+  },
+  {
+    "nombre": "Desengrasante premium biodegrad",
+    "sections": {},
+    "ingredientes_heuristica": [],
+    "precios_heuristica": {}
+  },
+  {
+    "nombre": "Fabuloso biodegradable",
+    "sections": {},
+    "ingredientes_heuristica": [],
+    "precios_heuristica": {}
+  },
+  {
+    "nombre": "Fabuloso económico",
+    "sections": {},
+    "ingredientes_heuristica": [],
+    "precios_heuristica": {}
+  },
+  {
+    "nombre": "Pinol",
+    "sections": {},
+    "ingredientes_heuristica": [],
+    "precios_heuristica": {}
+  },
+  {
+    "nombre": "Suavipasta 1Kg V1",
+    "sections": {},
+    "ingredientes_heuristica": [],
+    "precios_heuristica": {}
+  },
+  {
+    "nombre": "Suavipasta 1Kg V2",
+    "sections": {},
+    "ingredientes_heuristica": [],
+    "precios_heuristica": {}
+  },
+  {
+    "nombre": "Suavizante Telas 1L",
+    "sections": {},
+    "ingredientes_heuristica": [],
+    "precios_heuristica": {}
+  },
+  {
+    "nombre": "Detergente liquido Premium",
+    "sections": {},
+    "ingredientes_heuristica": [
+      {
+        "nombre": "1.0",
+        "porcentaje": 14.0
+      },
+      {
+        "nombre": "2.0",
+        "porcentaje": 28.0
+      },
+      {
+        "nombre": "5.0",
+        "porcentaje": 70.0
+      },
+      {
+        "nombre": "10.0",
+        "porcentaje": 140.0
+      },
+      {
+        "nombre": "20.0",
+        "porcentaje": 280.0
+      }
+    ],
+    "precios_heuristica": {}
+  },
+  {
+    "nombre": "Detergente liquido Economico",
+    "sections": {},
+    "ingredientes_heuristica": [
+      {
+        "nombre": "1.0",
+        "porcentaje": 12.0
+      },
+      {
+        "nombre": "2.0",
+        "porcentaje": 24.0
+      },
+      {
+        "nombre": "5.0",
+        "porcentaje": 60.0
+      },
+      {
+        "nombre": "10.0",
+        "porcentaje": 120.0
+      },
+      {
+        "nombre": "20.0",
+        "porcentaje": 240.0
+      }
+    ],
+    "precios_heuristica": {}
+  },
+  {
+    "nombre": "Cloro Domestico",
+    "sections": {},
+    "ingredientes_heuristica": [],
+    "precios_heuristica": {}
+  },
+  {
+    "nombre": "Aromatizante",
+    "sections": {},
+    "ingredientes_heuristica": [],
+    "precios_heuristica": {}
+  },
+  {
+    "nombre": "Otro",
+    "sections": {},
+    "ingredientes_heuristica": [
+      {
+        "nombre": "$25",
+        "porcentaje": 0.46
+      },
+      {
+        "nombre": "$30",
+        "porcentaje": 0.55
+      },
+      {
+        "nombre": "$35",
+        "porcentaje": 0.61
+      }
+    ],
+    "precios_heuristica": {}
+  },
+  {
+    "nombre": "Jabón Manos",
+    "sections": {},
+    "ingredientes_heuristica": [
+      {
+        "nombre": "$25",
+        "porcentaje": 0.46
+      },
+      {
+        "nombre": "$30",
+        "porcentaje": 0.55
+      },
+      {
+        "nombre": "$35",
+        "porcentaje": 0.61
+      }
+    ],
+    "precios_heuristica": {}
+  },
+  {
+    "nombre": "Lavatrastes Liquido",
+    "sections": {},
+    "ingredientes_heuristica": [
+      {
+        "nombre": "1.0",
+        "porcentaje": 34.79293506
+      },
+      {
+        "nombre": "5.0",
+        "porcentaje": 167.441
+      },
+      {
+        "nombre": "10.0",
+        "porcentaje": 315.1830588
+      },
+      {
+        "nombre": "20.0",
+        "porcentaje": 487.1010909
+      },
+      {
+        "nombre": "50.0",
+        "porcentaje": 1116.273333
+      }
+    ],
+    "precios_heuristica": {}
+  }
+]

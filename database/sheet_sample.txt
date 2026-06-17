@@ -1,0 +1,44 @@
+﻿python : Traceback (most recent call last):
+At C:\Users\Poncho\AppData\Local\Temp\ps-script-5d8d0ddb-3575-4691-85c9-dc1439b2fd69.ps1:106 char:1
++ python -c "
++ ~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<string>", line 15, in <module>
+    print('R'+str(row['_r']), vals)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Poncho\AppData\Local\Python\pythoncore-3.14-64\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2705' in position 8: character maps to <undefined>
+=== Detercon 15 ===
+R1 {'6': '1L', '7': 'Costo 1', '8': 'Costo 2', '9': 'Costo 3', '11': 'Volumen'}
+R2 {'1': 'Descripcion MP', '2': 'Unidad ', '3': 'ANAVAL', '4': 'PRECIO ML', '5': 'PRECIO ML2', '6': 'Cantidad MP', '7': 'ANAVAL', '8': 'ML', '9': 'ORVAG', '11': 20.0, '12': 'Litros'}
+R3 {'1': 'ADBS', '2': 'KG', '3': 98.0, '4': 112.0, '5': 93.0, '6': 0.15, '7': 14.7, '8': 16.8, '9': 13.95, '11': 3, '12': 'KG', '13': 'Costo Volumen'}
+R4 {'1': 'SOSA 50%', '2': 'KG', '3': 13.0, '4': 44.5, '5': 44.5, '6': 0.015, '7': 0.195, '8': 0.6675, '9': 0.6675, '11': 0.3, '12': 'KG', '13': 'Costo 1', '14': 'Costo 2', '15': 'Costo 3'}
+R5 {'1': 'Agua', '2': 'LITRO', '3': 0.06, '4': 0.06, '5': 0.06, '6': 0.835, '7': 0.0501, '8': 0.0501, '9': 0.0501, '11': 0.0, '13': 'FUCAR', '14': 'ML', '15': 'ORVAG'}
+R6 {'6': 1, '11': 3.3, '12': 'KG', '13': 298.902, '14': 350.352, '15': 293.352}
+R7 {'6': 'Costo Produccion', '7': 14.9451, '8': 17.5176, '9': 14.6676}
+R8 {'6': 'Adicionales', '7': 5.0, '8': 5.0, '9': 5.0}
+R9 {'6': 'Costo Final', '7': 19.9451, '8': 22.5176, '9': 19.6676}
+R11 {'3': '% Margen', '4': 0.7, '5': 0.65, '6': 0.6, '7': 0.55, '8': 0.5, '9': 0.45, '10': 0.4, '11': 0.575}
+R12 {'3': 'Margen Neto 1L', '4': 14.7, '5': 13.65, '6': 12.6, '7': 11.55, '8': 10.5, '9': 9.45, '10': 8.4, '11': 12.075}
+R13 {'1': 'DXClean Liquido', '3': 'Costo 1L', '4': 'Precio Venta 1', '5': 'Precio Venta 2', '6': 'Precio Venta 3', '7': 'Precio Venta 4', '8': 'Precio Venta 5', '9': 'Precio Venta 6', '11': 'Precio Venta Promedio'}
+R14 {'1': 'Liquido', '3': 21.0, '4': 35.7, '5': 34.65, '6': 33.6, '7': 32.55, '8': 31.5, '9': 30.45, '10': 29.4, '11': 33.075}
+R15 {'1': 'Liquido + Envase', '4': 40.7, '5': 39.65, '6': 38.6, '7': 37.55, '8': 36.5, '9': 35.45, '10': 34.4, '11': 38.075}
+=== Detergente liquido Premium ===
+R1 {'1': 'Materia prima', '2': 'Cantidad', '3': 'Unidad', '4': 'Precio Unitario (MXN)', '5': 'Presentaci¾n', '6': 'Costo Base por Unidad', '7': 'F¾rmula de Cßlculo', '8': 'Costo Total', '10': 'Detergente lÝquido alta limpieza / ropa difÝcil'}
+R2 {'1': 'Agua desmineralizada / purificada', '2': 721.0, '3': 'g', '4': 0.05, '5': '20 L', '6': 5e-05, '7': '654 Î 0.00005', '8': 0.03605, '10': 'Enfoque: mayor poder detergente.'}
+R3 {'1': 'SLES / LESS 28%', '2': 165.0, '3': 'g', '4': 25.0, '5': '1 kg', '6': 0.025, '7': '180 Î 0.022', '8': 4.125}
+R4 {'1': 'Detercon pH 7', '2': 45.0, '3': 'g', '4': 13.0, '5': '1 kg', '6': 0.013, '7': '75 Î 0.035', '8': 0.585, '10': 'CaracterÝsticas:'}
+R5 {'1': 'Alcohol etoxilado 7û9', '2': 40.0, '3': 'g', '4': 115.0, '5': '1 kg', '6': 0.115, '7': '30 Î 0.065', '8': 4.6}
+R6 {'1': 'Amida de coco', '2': 10.0, '3': 'g', '4': 75.0, '5': '1 kg', '6': 0.075, '7': '18 Î 0.045', '8': 0.75, '10': 'Mayor concentraci¾n de activos'}
+R7 {'1': 'Ëxido de amina', '2': 7.0, '3': 'g', '4': 55.0, '5': '1 kg', '6': 0.055, '7': '12 Î 0.048', '8': 0.385, '10': 'Mßs remoci¾n de grasa corporal'}
+R8 {'1': 'EDTA', '2': 2.0, '3': 'g', '4': 91.0, '5': '1 kg', '6': 0.091, '7': '2 Î 0.091', '8': 0.182, '10': 'Mejor desempe±o en agua frÝa'}
+R9 {'1': 'Conservador', '2': 1.0, '3': 'g', '4': 125.0, '5': '1 kg', '6': 0.125, '7': '2 Î 0.125', '8': 0.125, '10': 'Mayor acci¾n contra suciedad adherida'}
+R10 {'1': 'Esencia', '2': 6.0, '3': 'g', '4': 281.0, '5': '1 L', '6': 0.281, '7': '6 Î 0.402', '8': 1.686, '10': 'Espuma mßs abundante y estable'}
+R11 {'1': 'Sal refinada', '2': 3.0, '3': 'g', '4': 13.0, '5': '1 kg', '6': 0.013, '7': '12 Î 0.015', '8': 0.039, '10': 'Mejor desempe±o en ropa cargada'}
+R12 {'1': 'Colorante', '2': 0.0, '3': 'g', '4': 150.0, '5': '1 kg', '6': 0.15, '7': '0.2 Î 0.150', '8': 0}
+R13 {'1': 'TOTAL', '2': 1000, '8': 12.51305, '10': 'Uso recomendado:'}
+R14 

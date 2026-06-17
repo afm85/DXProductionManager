@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: dxclean-postgres
+    environment:
+      POSTGRES_DB: dxclean_production
+      POSTGRES_USER: dxclean
+      POSTGRES_PASSWORD: dxclean123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dxclean -d dxclean_production"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: src/Dexter.ProductionManager.Api/Dockerfile
+    container_name: dxclean-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Docker
+      ASPNETCORE_URLS: http://+:8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: src/DXClean.ProductionManager.Web/Dockerfile
+    container_name: dxclean-web
+    ports:
+      - "5173:8080"
+    depends_on:
+      - api
+
+volumes:
+  postgres_data:

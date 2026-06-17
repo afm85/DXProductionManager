@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio — DXClean Production Manager</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="inicio">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main">
+      <div class="topbar">
+        <button type="button" id="menu-toggle" class="menu-btn" aria-label="Abrir menú">☰</button>
+        <strong>DXClean</strong>
+      </div>
+
+      <header class="page-header">
+        <h1>Centro de operaciones</h1>
+        <p>Pendientes, alertas y acceso rápido. Atajos: <kbd>/</kbd> buscar · <kbd>N</kbd> nuevo registro.</p>
+      </header>
+
+      <section aria-label="Resumen operativo">
+        <div class="grid-3" id="stats-grid">
+          <a href="materias-primas.html" class="card stat-card stat-card--link" id="stat-link-materias">
+            <div class="stat-card__value" id="stat-materias">—</div>
+            <div class="stat-card__label">Materias primas</div>
+          </a>
+          <a href="formulas.html" class="card stat-card stat-card--link" id="stat-link-productos">
+            <div class="stat-card__value" id="stat-productos">—</div>
+            <div class="stat-card__label">Fórmulas activas</div>
+          </a>
+          <a href="lotes.html?estado=2" class="card stat-card stat-card--link" id="stat-link-lotes">
+            <div class="stat-card__value" id="stat-lotes">—</div>
+            <div class="stat-card__label">Lotes en proceso</div>
+          </a>
+        </div>
+      </section>
+
+      <section id="pendientes-section" class="card" style="margin-top:1.5rem" hidden>
+        <div class="card__header">Pendientes hoy</div>
+        <div class="card__body" id="pendientes-list"></div>
+      </section>
+
+      <section id="alertas-section" style="margin-top:1.5rem" hidden>
+        <div class="card">
+          <div class="card__header">⚠️ Alertas de reabastecimiento</div>
+          <div class="card__body" id="alertas-list"></div>
+        </div>
+      </section>
+
+      <section style="margin-top: 2rem;" aria-label="Acciones rápidas">
+        <h2 class="section-heading">Acciones rápidas</h2>
+        <div class="grid-3">
+          <a href="materias-primas.html?nuevo=1" class="workflow-card">
+            <span class="workflow-card__step">+</span>
+            <h3>Nueva materia prima</h3>
+            <p>Registrar insumo con stock inicial.</p>
+          </a>
+          <a href="formulas.html?nuevo=1" class="workflow-card">
+            <span class="workflow-card__step">+</span>
+            <h3>Nueva fórmula</h3>
+            <p>Definir receta e ingredientes al 100%.</p>
+          </a>
+          <a href="lotes.html" class="workflow-card">
+            <span class="workflow-card__step">⚖</span>
+            <h3>Producir lote</h3>
+            <p>Crear orden de pesaje e imprimir hoja.</p>
+          </a>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app-core.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

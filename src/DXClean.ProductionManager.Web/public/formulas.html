@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fórmulas — DXClean Production Manager</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="formulas">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main">
+      <div class="topbar">
+        <button type="button" id="menu-toggle" class="menu-btn" aria-label="Abrir menú">☰</button>
+        <strong>Fórmulas</strong>
+      </div>
+
+      <header class="page-header page-toolbar">
+        <div>
+          <h1>Catálogo de fórmulas</h1>
+          <p>Recetas de productos con ingredientes, instrucciones de fabricación y precios sugeridos.</p>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="card__body">
+          <div id="catalog-formulas"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app-core.js"></script>
+  <script src="js/formula-calc.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/formulas.js"></script>
+</body>
+</html>

@@ -1,0 +1,2386 @@
+{
+  "materiasPrimas": [
+    {
+      "nombre": "ADBS",
+      "costoPorKg": 98.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "AEO-7",
+      "costoPorKg": 115.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "AEO-9 o AEO-7",
+      "costoPorKg": 115.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Aceite de pino 65% / Fragancia pino",
+      "costoPorKg": 150.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Agua",
+      "costoPorKg": 0.06,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Agua de red o desionizada",
+      "costoPorKg": 0.05,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Agua de red o purificada",
+      "costoPorKg": 0.05,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Agua de red/desionizada",
+      "costoPorKg": 0.05,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Agua desmineralizada",
+      "costoPorKg": 0.05,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Agua desmineralizada / purificada",
+      "costoPorKg": 0.05,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Agua desmineralizada o purificada",
+      "costoPorKg": 0.05,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Agua purificada",
+      "costoPorKg": 0.05,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Alcohol Láurico Etoxilado 7M (AEO-7)",
+      "costoPorKg": 249.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Alcohol cetílico",
+      "costoPorKg": 115.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Alcohol etoxilado 7–9",
+      "costoPorKg": 115.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Alcohol etílico / isopropílico",
+      "costoPorKg": 37.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Amida de coco",
+      "costoPorKg": 75.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Antiespumante",
+      "costoPorKg": 55.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Butyl Glycol",
+      "costoPorKg": 60.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Citrato de Sodio",
+      "costoPorKg": 26.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Cloruro de Sodio",
+      "costoPorKg": 13.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Cloruro de Sodio (Sal común)",
+      "costoPorKg": 13.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Cloruro de sodio / Sal",
+      "costoPorKg": 13.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Cocamidopropyl Betaine",
+      "costoPorKg": 37.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Cocoamida DEA",
+      "costoPorKg": 75.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Color",
+      "costoPorKg": 250.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Colorante",
+      "costoPorKg": 150.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Colorante Hidrosoluble",
+      "costoPorKg": 150.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Conservador",
+      "costoPorKg": 125.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Conservador Compatible",
+      "costoPorKg": 125.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Conservador compatible",
+      "costoPorKg": 125.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Conservador compatible alcalino",
+      "costoPorKg": 125.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "D-Limoneno",
+      "costoPorKg": 140.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Dehyquart Q60",
+      "costoPorKg": 95.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Detercon",
+      "costoPorKg": 13.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Detercon / No iónico",
+      "costoPorKg": 13.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Detercon pH 7",
+      "costoPorKg": 13.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Detercón",
+      "costoPorKg": 13.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "EDTA",
+      "costoPorKg": 91.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "EDTA Disódico",
+      "costoPorKg": 89.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "EDTA Tetrasódico",
+      "costoPorKg": 91.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Energía / gas",
+      "costoPorKg": 3.5,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Energía / mezcla",
+      "costoPorKg": 0.5,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Envase con Atomizador 1L",
+      "costoPorKg": 12.5,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Envase tipo squeeze / trigger químico 1L",
+      "costoPorKg": 14.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Esencia",
+      "costoPorKg": 281.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Esencia tipo Fabuloso",
+      "costoPorKg": 195.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Etiqueta Eco-Vinil",
+      "costoPorKg": 2.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Etiqueta Eco-Vinil Premium",
+      "costoPorKg": 2.5,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Fragancia",
+      "costoPorKg": 402.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Fragancia Hidrosoluble Tipo Fabuloso",
+      "costoPorKg": 290.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Fragancia premium",
+      "costoPorKg": 402.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Glicerina",
+      "costoPorKg": 56.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Goma xantana",
+      "costoPorKg": 180.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Hipoclorito de sodio al 13%",
+      "costoPorKg": 9.5,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Jabón potásico",
+      "costoPorKg": 36.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "LESS / SLES 28%",
+      "costoPorKg": 25.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "LESS 28%",
+      "costoPorKg": 25.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "LESS al 28%",
+      "costoPorKg": 25.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Lauril Éter Sulfato de Sodio (SLES 28%)",
+      "costoPorKg": 25.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Mano de obra",
+      "costoPorKg": 1.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Mano de obra básica",
+      "costoPorKg": 8.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "SLES / LESS 28%",
+      "costoPorKg": 25.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "SLES 28%",
+      "costoPorKg": 25.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "SOSA 50%",
+      "costoPorKg": 13.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Sal",
+      "costoPorKg": 13.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Sal refinada",
+      "costoPorKg": 13.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Solubilizante no iónico(Tween 20)",
+      "costoPorKg": 98.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Sosa 50%",
+      "costoPorKg": 13.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Sosa líquida al 50%",
+      "costoPorKg": 13.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Suavipasta base",
+      "costoPorKg": 45.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    },
+    {
+      "nombre": "Óxido de amina",
+      "costoPorKg": 55.0,
+      "stockInicialKg": 500.0,
+      "puntoReorden": 50.0
+    }
+  ],
+  "productos": [
+    {
+      "nombre": "Detercon 15",
+      "descripcion": "",
+      "enfoque": "",
+      "caracteristicas": "0.4\n8.4\n29.4\n34.4",
+      "usoRecomendado": "",
+      "densidadTeorica": 1.02,
+      "volumenReferenciaLitros": 1.0,
+      "loteReferenciaLitros": null,
+      "costoTotalFormula": null,
+      "costoProduccion": {
+        "proveedor1": 14.9451,
+        "proveedor2": 17.5176,
+        "proveedor3": 14.6676
+      },
+      "costoFinal": {
+        "proveedor1": 19.9451,
+        "proveedor2": 22.5176,
+        "proveedor3": 19.6676
+      },
+      "adicionales": 5.0,
+      "margenObjetivoPct": 57.5,
+      "ingredientes": [
+        {
+          "nombreMp": "ADBS",
+          "cantidad": 0.15,
+          "unidad": "fraccion",
+          "precioUnitario": 98.0,
+          "porcentaje": 15.0
+        },
+        {
+          "nombreMp": "SOSA 50%",
+          "cantidad": 0.015,
+          "unidad": "fraccion",
+          "precioUnitario": 13.0,
+          "porcentaje": 1.5
+        },
+        {
+          "nombreMp": "Agua",
+          "cantidad": 0.835,
+          "unidad": "fraccion",
+          "precioUnitario": 0.06,
+          "porcentaje": 83.5
+        }
+      ],
+      "procedimientos": [],
+      "precios": [
+        {
+          "concepto": "Liquido",
+          "costoReferencia": 21.0,
+          "preciosVenta": [
+            35.7,
+            34.65,
+            33.6,
+            32.55,
+            31.5,
+            30.45,
+            29.4,
+            33.075
+          ],
+          "precioPromedio": 33.075
+        },
+        {
+          "concepto": "Liquido + Envase",
+          "costoReferencia": null,
+          "preciosVenta": [
+            40.7,
+            39.65,
+            38.6,
+            37.55,
+            36.5,
+            35.45,
+            34.4,
+            38.075
+          ],
+          "precioPromedio": 38.075
+        }
+      ]
+    },
+    {
+      "nombre": "Desengrasante liquido Biodegrad",
+      "descripcion": "Economica calidad",
+      "enfoque": "",
+      "caracteristicas": "",
+      "usoRecomendado": "",
+      "densidadTeorica": 1.02,
+      "volumenReferenciaLitros": 1.0,
+      "loteReferenciaLitros": null,
+      "costoTotalFormula": 23.8619,
+      "costoProduccion": null,
+      "costoFinal": null,
+      "adicionales": null,
+      "margenObjetivoPct": null,
+      "ingredientes": [
+        {
+          "nombreMp": "Agua",
+          "cantidad": 858.0,
+          "unidad": "ml",
+          "precioUnitario": 0.05,
+          "porcentaje": 85.8
+        },
+        {
+          "nombreMp": "Sosa 50%",
+          "cantidad": 10.0,
+          "unidad": "ml",
+          "precioUnitario": 13.0,
+          "porcentaje": 1.0
+        },
+        {
+          "nombreMp": "AEO-7",
+          "cantidad": 30.0,
+          "unidad": "ml",
+          "precioUnitario": 115.0,
+          "porcentaje": 3.0
+        },
+        {
+          "nombreMp": "LESS 28%",
+          "cantidad": 70.0,
+          "unidad": "ml",
+          "precioUnitario": 25.0,
+          "porcentaje": 7.0
+        },
+        {
+          "nombreMp": "D-Limoneno",
+          "cantidad": 25.0,
+          "unidad": "ml",
+          "precioUnitario": 140.0,
+          "porcentaje": 2.5
+        },
+        {
+          "nombreMp": "EDTA Tetrasódico",
+          "cantidad": 4.0,
+          "unidad": "ml",
+          "precioUnitario": 91.0,
+          "porcentaje": 0.4
+        },
+        {
+          "nombreMp": "Conservador",
+          "cantidad": 1.0,
+          "unidad": "ml",
+          "precioUnitario": 125.0,
+          "porcentaje": 0.1
+        },
+        {
+          "nombreMp": "Envase con Atomizador 1L",
+          "cantidad": 1.0,
+          "unidad": "pza",
+          "precioUnitario": 12.5,
+          "porcentaje": 0.1
+        },
+        {
+          "nombreMp": "Etiqueta Eco-Vinil",
+          "cantidad": 1.0,
+          "unidad": "pza",
+          "precioUnitario": 2.0,
+          "porcentaje": 0.1
+        }
+      ],
+      "procedimientos": [
+        {
+          "paso": 1,
+          "proceso": "Fase acuosa",
+          "instruccion": "Agregar aproximadamente 80% del agua total al recipiente de mezcla"
+        },
+        {
+          "paso": 2,
+          "proceso": "Fase acuosa",
+          "instruccion": "Mantener agitación suave a media"
+        },
+        {
+          "paso": 3,
+          "proceso": "Fase acuosa",
+          "instruccion": "Mezclar hasta disolver completamente"
+        },
+        {
+          "paso": 4,
+          "proceso": "Alcalinización",
+          "instruccion": "Agregar lentamente sobre el agua, nunca agregar agua sobre sosa"
+        },
+        {
+          "paso": 5,
+          "proceso": "Alcalinización",
+          "instruccion": "Mezclar 5 a 10 minutos hasta integrar completamente"
+        },
+        {
+          "paso": 6,
+          "proceso": "Fase solvente",
+          "instruccion": "Mezclar AEO-7/AEO-9 + D-Limoneno + Butyl Glycol hasta uniformidad"
+        },
+        {
+          "paso": 7,
+          "proceso": "Incorporación",
+          "instruccion": "Agregar lentamente al tanque principal con agitación media"
+        },
+        {
+          "paso": 8,
+          "proceso": "Incorporación",
+          "instruccion": "Mantener mezcla durante 10 a 15 minutos"
+        },
+        {
+          "paso": 9,
+          "proceso": "Incorporación",
+          "instruccion": "Agregar lentamente por la pared del recipiente evitando generar espuma"
+        },
+        {
+          "paso": 10,
+          "proceso": "Acabado",
+          "instruccion": "Agregar conservador compatible alcalino y mezclar"
+        },
+        {
+          "paso": 11,
+          "proceso": "Acabado",
+          "instruccion": "Agregar color compatible con medio alcalino"
+        },
+        {
+          "paso": 12,
+          "proceso": "Ajuste final",
+          "instruccion": "Agregar agua restante hasta completar 1 litro"
+        },
+        {
+          "paso": 13,
+          "proceso": "Reposo",
+          "instruccion": "Reposar 12 a 24 horas antes de envasar"
+        },
+        {
+          "paso": 14,
+          "proceso": "Control calidad",
+          "instruccion": "Verificar separación, olor, apariencia y desempeño"
+        }
+      ],
+      "precios": [
+        {
+          "concepto": "Starter 500 ml",
+          "precioMin": 49.0,
+          "precioMax": 49.0,
+          "precioPromedio": 49.0
+        },
+        {
+          "concepto": "Hogar Premium 1 L",
+          "precioMin": 89.0,
+          "precioMax": 89.0,
+          "precioPromedio": 89.0
+        },
+        {
+          "concepto": "Refill 5 L",
+          "precioMin": 299.0,
+          "precioMax": 349.0,
+          "precioPromedio": 299.0
+        }
+      ]
+    },
+    {
+      "nombre": "Desengrasante premium biodegrad",
+      "descripcion": "Optimizado economico",
+      "enfoque": "",
+      "caracteristicas": "",
+      "usoRecomendado": "",
+      "densidadTeorica": 1.02,
+      "volumenReferenciaLitros": 1.0,
+      "loteReferenciaLitros": null,
+      "costoTotalFormula": 27.4982,
+      "costoProduccion": null,
+      "costoFinal": null,
+      "adicionales": null,
+      "margenObjetivoPct": null,
+      "ingredientes": [
+        {
+          "nombreMp": "Agua de red/desionizada",
+          "cantidad": 824.0,
+          "unidad": "ml",
+          "precioUnitario": 0.05,
+          "porcentaje": 82.3177
+        },
+        {
+          "nombreMp": "Sosa líquida al 50%",
+          "cantidad": 13.0,
+          "unidad": "ml",
+          "precioUnitario": 13.0,
+          "porcentaje": 1.2987
+        },
+        {
+          "nombreMp": "AEO-9 o AEO-7",
+          "cantidad": 35.0,
+          "unidad": "ml",
+          "precioUnitario": 115.0,
+          "porcentaje": 3.4965
+        },
+        {
+          "nombreMp": "LESS al 28%",
+          "cantidad": 85.0,
+          "unidad": "ml",
+          "precioUnitario": 25.0,
+          "porcentaje": 8.4915
+        },
+        {
+          "nombreMp": "D-Limoneno",
+          "cantidad": 20.0,
+          "unidad": "ml",
+          "precioUnitario": 140.0,
+          "porcentaje": 1.998
+        },
+        {
+          "nombreMp": "Butyl Glycol",
+          "cantidad": 15.0,
+          "unidad": "ml",
+          "precioUnitario": 60.0,
+          "porcentaje": 1.4985
+        },
+        {
+          "nombreMp": "EDTA Tetrasódico",
+          "cantidad": 3.0,
+          "unidad": "ml",
+          "precioUnitario": 91.0,
+          "porcentaje": 0.2997
+        },
+        {
+          "nombreMp": "Conservador compatible alcalino",
+          "cantidad": 1.0,
+          "unidad": "ml",
+          "precioUnitario": 125.0,
+          "porcentaje": 0.0999
+        },
+        {
+          "nombreMp": "Goma xantana",
+          "cantidad": 3.0,
+          "unidad": "g",
+          "precioUnitario": 180.0,
+          "porcentaje": 0.2997
+        },
+        {
+          "nombreMp": "Envase tipo squeeze / trigger químico 1L",
+          "cantidad": 1.0,
+          "unidad": "pza",
+          "precioUnitario": 14.0,
+          "porcentaje": 0.0999
+        },
+        {
+          "nombreMp": "Etiqueta Eco-Vinil Premium",
+          "cantidad": 1.0,
+          "unidad": "pza",
+          "precioUnitario": 2.5,
+          "porcentaje": 0.0999
+        }
+      ],
+      "procedimientos": [
+        {
+          "paso": 1,
+          "proceso": "Formación gel",
+          "instruccion": "Agregar aproximadamente 75-80% del agua total al recipiente"
+        },
+        {
+          "paso": 2,
+          "proceso": "Formación gel",
+          "instruccion": "Generar movimiento fuerte tipo remolino"
+        },
+        {
+          "paso": 3,
+          "proceso": "Formación gel",
+          "instruccion": "Espolvorear lentamente sobre el agua en movimiento, no agregar de golpe"
+        },
+        {
+          "paso": 4,
+          "proceso": "Formación gel",
+          "instruccion": "Mezclar 20 a 30 minutos evitando grumos"
+        },
+        {
+          "paso": 5,
+          "proceso": "Formación gel",
+          "instruccion": "Dejar hidratar preferentemente 1 hora hasta obtener gel uniforme"
+        },
+        {
+          "paso": 6,
+          "proceso": "Fase acuosa",
+          "instruccion": "Mezclar hasta integrar completamente"
+        },
+        {
+          "paso": 7,
+          "proceso": "Alcalinización",
+          "instruccion": "Agregar lentamente sobre el gel evitando salpicaduras"
+        },
+        {
+          "paso": 8,
+          "proceso": "Alcalinización",
+          "instruccion": "Mezclar hasta obtener una base alcalina uniforme"
+        },
+        {
+          "paso": 9,
+          "proceso": "Fase solvente",
+          "instruccion": "Mezclar AEO-7/AEO-9 + D-Limoneno + Butyl Glycol hasta uniformidad"
+        },
+        {
+          "paso": 10,
+          "proceso": "Incorporación",
+          "instruccion": "Agregar poco a poco al gel con agitación media"
+        },
+        {
+          "paso": 11,
+          "proceso": "Incorporación",
+          "instruccion": "Mezclar hasta incorporar completamente"
+        },
+        {
+          "paso": 12,
+          "proceso": "Incorporación",
+          "instruccion": "Agregar lentamente evitando incorporar exceso de aire"
+        },
+        {
+          "paso": 13,
+          "proceso": "Acabado",
+          "instruccion": "Agregar conservador compatible alcalino"
+        },
+        {
+          "paso": 14,
+          "proceso": "Acabado",
+          "instruccion": "Agregar color compatible con alcalinidad"
+        },
+        {
+          "paso": 15,
+          "proceso": "Ajuste final",
+          "instruccion": "Agregar agua restante hasta completar 1 litro"
+        },
+        {
+          "paso": 16,
+          "proceso": "Reposo",
+          "instruccion": "Reposar mínimo 24 horas antes de evaluar viscosidad"
+        },
+        {
+          "paso": 17,
+          "proceso": "Control calidad",
+          "instruccion": "Verificar gel uniforme, separación, olor y desempeño"
+        }
+      ],
+      "precios": []
+    },
+    {
+      "nombre": "Fabuloso biodegradable",
+      "descripcion": "",
+      "enfoque": "",
+      "caracteristicas": "200.0\n184\n1.6\n0.6\n0.2\n1.6\n0.02",
+      "usoRecomendado": "",
+      "densidadTeorica": 1.02,
+      "volumenReferenciaLitros": 1.0,
+      "loteReferenciaLitros": 200.0,
+      "costoTotalFormula": null,
+      "costoProduccion": null,
+      "costoFinal": null,
+      "adicionales": null,
+      "margenObjetivoPct": null,
+      "ingredientes": [
+        {
+          "nombreMp": "Agua de red o desionizada",
+          "cantidad": 920.0,
+          "unidad": "ml",
+          "precioUnitario": 0.05,
+          "porcentaje": 92.9199
+        },
+        {
+          "nombreMp": "Lauril Éter Sulfato de Sodio (SLES 28%)",
+          "cantidad": 45.0,
+          "unidad": "ml",
+          "precioUnitario": 25.0,
+          "porcentaje": 4.545
+        },
+        {
+          "nombreMp": "Alcohol Láurico Etoxilado 7M (AEO-7)",
+          "cantidad": 8.0,
+          "unidad": "ml",
+          "precioUnitario": 249.0,
+          "porcentaje": 0.808
+        },
+        {
+          "nombreMp": "Fragancia Hidrosoluble Tipo Fabuloso",
+          "cantidad": 5.0,
+          "unidad": "ml",
+          "precioUnitario": 290.0,
+          "porcentaje": 0.505
+        },
+        {
+          "nombreMp": "Citrato de Sodio",
+          "cantidad": 3.0,
+          "unidad": "g",
+          "precioUnitario": 26.0,
+          "porcentaje": 0.303
+        },
+        {
+          "nombreMp": "Conservador Compatible",
+          "cantidad": 1.0,
+          "unidad": "ml/g",
+          "precioUnitario": 125.0,
+          "porcentaje": 0.101
+        },
+        {
+          "nombreMp": "Cloruro de Sodio (Sal común)",
+          "cantidad": 8.0,
+          "unidad": "g",
+          "precioUnitario": 13.0,
+          "porcentaje": 0.808
+        },
+        {
+          "nombreMp": "Colorante Hidrosoluble",
+          "cantidad": 0.1,
+          "unidad": "g",
+          "precioUnitario": 150.0,
+          "porcentaje": 0.0101
+        }
+      ],
+      "procedimientos": [
+        {
+          "paso": 1,
+          "proceso": "Preparación Base Acuosa",
+          "instruccion": "Verter 800 ml de agua dentro del tanque o recipiente principal completamente limpio."
+        },
+        {
+          "paso": 2,
+          "proceso": "Acondicionamiento del Agua",
+          "instruccion": "Añadir el Citrato de Sodio y el Conservador. Agitar durante 2 a 3 minutos hasta lograr completa disolución."
+        },
+        {
+          "paso": 3,
+          "proceso": "Solubilización de Fragancia",
+          "instruccion": "En recipiente aparte, mezclar el Alcohol Láurico Etoxilado 7M (AEO-7) junto con la Fragancia Hidrosoluble. Agitar vigorosamente hasta obtener una mezcla cristalina y homogénea."
+        },
+        {
+          "paso": 4,
+          "proceso": "Integración Aromática",
+          "instruccion": "Incorporar lentamente la premezcla aromática al tanque principal mientras se mantiene agitación suave."
+        },
+        {
+          "paso": 5,
+          "proceso": "Incorporación de Tensoactivo",
+          "instruccion": "Agregar lentamente el SLES 28% mediante agitación circular lenta para minimizar formación excesiva de espuma."
+        },
+        {
+          "paso": 6,
+          "proceso": "Ajuste de Color",
+          "instruccion": "Disolver previamente el colorante en una pequeña cantidad de agua y añadir gradualmente hasta alcanzar el tono deseado."
+        },
+        {
+          "paso": 7,
+          "proceso": "Ajuste de Viscosidad",
+          "instruccion": "Preparar una salmuera disolviendo la sal en 100–120 ml de agua restante. Incorporar lentamente mientras se agita hasta alcanzar viscosidad comercial deseada."
+        },
+        {
+          "paso": 8,
+          "proceso": "Aforo Final",
+          "instruccion": "Completar con el agua restante hasta llegar exactamente a 1 litro de producto terminado."
+        },
+        {
+          "paso": 9,
+          "proceso": "Reposo Técnico",
+          "instruccion": "Dejar reposar el producto entre 2 y 4 horas para permitir liberación de microespuma y estabilización visual."
+        },
+        {
+          "paso": 10,
+          "proceso": "Control de Calidad",
+          "instruccion": "Verificar transparencia, viscosidad uniforme, aroma homogéneo y pH objetivo entre 6.5 y 7.5."
+        },
+        {
+          "paso": 11,
+          "proceso": "Envasado",
+          "instruccion": "Envasar en botellas PET limpias y secas. Colocar tapa y etiquetado final."
+        }
+      ],
+      "precios": [
+        {
+          "concepto": "1 Litro Económico",
+          "costoReferencia": 22.0,
+          "precioMin": null,
+          "precioMax": null,
+          "margenTexto": "40–48%",
+          "margenPct": null
+        },
+        {
+          "concepto": "1 Litro Comercial",
+          "costoReferencia": 28.0,
+          "precioMin": null,
+          "precioMax": null,
+          "margenTexto": "53–63%",
+          "margenPct": null
+        },
+        {
+          "concepto": "1 Litro Premium Artesanal",
+          "costoReferencia": 39.0,
+          "precioMin": null,
+          "precioMax": null,
+          "margenTexto": "66–71%",
+          "margenPct": null
+        },
+        {
+          "concepto": "Refill 5 Litros",
+          "costoReferencia": 119.0,
+          "precioMin": null,
+          "precioMax": null,
+          "margenTexto": "",
+          "margenPct": null
+        }
+      ]
+    },
+    {
+      "nombre": "Fabuloso económico",
+      "descripcion": "FABULOSO",
+      "enfoque": "",
+      "caracteristicas": "ml/g\npza\npza\npza\n440",
+      "usoRecomendado": "",
+      "densidadTeorica": 1.02,
+      "volumenReferenciaLitros": 1.0,
+      "loteReferenciaLitros": null,
+      "costoTotalFormula": null,
+      "costoProduccion": null,
+      "costoFinal": null,
+      "adicionales": null,
+      "margenObjetivoPct": null,
+      "ingredientes": [
+        {
+          "nombreMp": "Agua de red o purificada",
+          "cantidad": 930.0,
+          "unidad": "ml",
+          "precioUnitario": 0.05,
+          "porcentaje": 93.0
+        },
+        {
+          "nombreMp": "LESS / SLES 28%",
+          "cantidad": 38.0,
+          "unidad": "ml",
+          "precioUnitario": 25.0,
+          "porcentaje": 3.8
+        },
+        {
+          "nombreMp": "Detercon / No iónico",
+          "cantidad": 10.0,
+          "unidad": "ml",
+          "precioUnitario": 13.0,
+          "porcentaje": 1.0
+        },
+        {
+          "nombreMp": "Esencia tipo Fabuloso",
+          "cantidad": 16.0,
+          "unidad": "ml",
+          "precioUnitario": 195.0,
+          "porcentaje": 1.6
+        },
+        {
+          "nombreMp": "EDTA",
+          "cantidad": 1.0,
+          "unidad": "g",
+          "precioUnitario": 91.0,
+          "porcentaje": 0.1
+        },
+        {
+          "nombreMp": "Conservador compatible",
+          "cantidad": 1.0,
+          "unidad": "ml/g",
+          "precioUnitario": 125.0,
+          "porcentaje": 0.1
+        },
+        {
+          "nombreMp": "Cloruro de sodio / Sal",
+          "cantidad": 4.0,
+          "unidad": "g",
+          "precioUnitario": 13.0,
+          "porcentaje": 0.4
+        }
+      ],
+      "procedimientos": [
+        {
+          "paso": 1,
+          "proceso": "Preparación de agua",
+          "instruccion": "Colocar 936 ml de agua en el recipiente principal limpio."
+        },
+        {
+          "paso": 2,
+          "proceso": "Disolución de auxiliares",
+          "instruccion": "Agregar EDTA y conservador. Mezclar 2–3 minutos hasta disolver completamente."
+        },
+        {
+          "paso": 3,
+          "proceso": "Premezcla aromática",
+          "instruccion": "En recipiente aparte, mezclar Detercon / no iónico con la esencia hasta obtener mezcla homogénea y clara."
+        },
+        {
+          "paso": 4,
+          "proceso": "Integración de fragancia",
+          "instruccion": "Agregar la premezcla aromática al tanque principal. Mezclar suavemente."
+        },
+        {
+          "paso": 5,
+          "proceso": "Incorporación de LESS",
+          "instruccion": "Añadir LESS lentamente con agitación suave para evitar exceso de espuma."
+        },
+        {
+          "paso": 6,
+          "proceso": "Color",
+          "instruccion": "Disolver el colorante en poca agua e incorporar gradualmente hasta lograr el tono deseado."
+        },
+        {
+          "paso": 7,
+          "proceso": "Espesado",
+          "instruccion": "Disolver la sal en 100 ml de agua y agregar poco a poco. Detener si el producto pierde brillo o se adelgaza."
+        },
+        {
+          "paso": 8,
+          "proceso": "Reposo",
+          "instruccion": "Dejar reposar 2–4 horas para liberar microespuma."
+        },
+        {
+          "paso": 9,
+          "proceso": "Control de calidad",
+          "instruccion": "Verificar olor, color uniforme, transparencia, viscosidad y pH ideal entre 6,5 y 7,5."
+        },
+        {
+          "paso": 10,
+          "proceso": "Envasado",
+          "instruccion": "Envasar en botella PET limpia y seca. Tapar y etiquetar."
+        }
+      ],
+      "precios": [
+        {
+          "concepto": "1 L",
+          "costoReferencia": 20.0,
+          "precioMin": 25.0,
+          "precioMax": 29.0,
+          "margenTexto": "$35–39",
+          "margenPct": 35.0
+        },
+        {
+          "concepto": "2 L",
+          "costoReferencia": 38.0,
+          "precioMin": 49.0,
+          "precioMax": 59.0,
+          "margenTexto": "$65–75",
+          "margenPct": 65.0
+        },
+        {
+          "concepto": "5 L refill",
+          "costoReferencia": 95.0,
+          "precioMin": 119.0,
+          "precioMax": 139.0,
+          "margenTexto": "$149–169",
+          "margenPct": 149.0
+        }
+      ]
+    },
+    {
+      "nombre": "Pinol",
+      "descripcion": "",
+      "enfoque": "",
+      "caracteristicas": "Envase\n5.0\n25.0\n20.0\n30.0\n80.0\n190.0\n400.0\nTiempo aprox.\n3–5 min\n3–5 min\n3–5 min\n10–15 min\n3 min\n12–24 h",
+      "usoRecomendado": "",
+      "densidadTeorica": 1.02,
+      "volumenReferenciaLitros": 1.0,
+      "loteReferenciaLitros": null,
+      "costoTotalFormula": 4.51615,
+      "costoProduccion": null,
+      "costoFinal": null,
+      "adicionales": null,
+      "margenObjetivoPct": null,
+      "ingredientes": [
+        {
+          "nombreMp": "Agua purificada",
+          "cantidad": 943.0,
+          "unidad": "g",
+          "precioUnitario": 0.05,
+          "porcentaje": 94.3
+        },
+        {
+          "nombreMp": "Detercon",
+          "cantidad": 25.0,
+          "unidad": "g",
+          "precioUnitario": 13.0,
+          "porcentaje": 2.5
+        },
+        {
+          "nombreMp": "Aceite de pino 65% / Fragancia pino",
+          "cantidad": 25.0,
+          "unidad": "g",
+          "precioUnitario": 150.0,
+          "porcentaje": 2.5
+        },
+        {
+          "nombreMp": "Jabón potásico",
+          "cantidad": 5.0,
+          "unidad": "g",
+          "precioUnitario": 36.0,
+          "porcentaje": 0.5
+        },
+        {
+          "nombreMp": "EDTA Disódico",
+          "cantidad": 1.0,
+          "unidad": "g",
+          "precioUnitario": 89.0,
+          "porcentaje": 0.1
+        },
+        {
+          "nombreMp": "Conservador compatible",
+          "cantidad": 1.0,
+          "unidad": "g",
+          "precioUnitario": 125.0,
+          "porcentaje": 0.1
+        }
+      ],
+      "procedimientos": [
+        {
+          "paso": 1,
+          "proceso": "Preparación fase acuosa",
+          "instruccion": "Agua purificada"
+        },
+        {
+          "paso": 2,
+          "proceso": "Secuestrante",
+          "instruccion": "EDTA Disódico"
+        },
+        {
+          "paso": 3,
+          "proceso": "Preparación fase aromática",
+          "instruccion": "Detercon"
+        },
+        {
+          "paso": 4,
+          "proceso": "Preparación fase aromática",
+          "instruccion": "Aceite de pino 65% / Fragancia pino"
+        },
+        {
+          "paso": 5,
+          "proceso": "Emulsificación",
+          "instruccion": "Mezcla pino + alcohol etoxilado"
+        },
+        {
+          "paso": 6,
+          "proceso": "Conservación",
+          "instruccion": "Conservador compatible"
+        },
+        {
+          "paso": 7,
+          "proceso": "Maduración",
+          "instruccion": "Producto terminado"
+        }
+      ],
+      "precios": []
+    },
+    {
+      "nombre": "Suavipasta 1Kg V1",
+      "descripcion": "",
+      "enfoque": "",
+      "caracteristicas": "",
+      "usoRecomendado": "",
+      "densidadTeorica": 1.02,
+      "volumenReferenciaLitros": 1.0,
+      "loteReferenciaLitros": null,
+      "costoTotalFormula": 79.325,
+      "costoProduccion": null,
+      "costoFinal": null,
+      "adicionales": null,
+      "margenObjetivoPct": null,
+      "ingredientes": [
+        {
+          "nombreMp": "Agua desmineralizada",
+          "cantidad": 1500.0,
+          "unidad": "g",
+          "precioUnitario": 0.05,
+          "porcentaje": 69.7026
+        },
+        {
+          "nombreMp": "Dehyquart Q60",
+          "cantidad": 350.0,
+          "unidad": "g",
+          "precioUnitario": 95.0,
+          "porcentaje": 16.2639
+        },
+        {
+          "nombreMp": "Alcohol cetílico",
+          "cantidad": 300.0,
+          "unidad": "g",
+          "precioUnitario": 115.0,
+          "porcentaje": 13.9405
+        },
+        {
+          "nombreMp": "Energía / gas",
+          "cantidad": 1.0,
+          "unidad": "lote",
+          "precioUnitario": 3.5,
+          "porcentaje": 0.0465
+        },
+        {
+          "nombreMp": "Mano de obra básica",
+          "cantidad": 1.0,
+          "unidad": "lote",
+          "precioUnitario": 8.0,
+          "porcentaje": 0.0465
+        }
+      ],
+      "procedimientos": [
+        {
+          "paso": 1,
+          "proceso": "Sanitización",
+          "instruccion": "Limpiar y desinfectar todos los recipientes, agitadores y utensilios antes de iniciar el proceso."
+        },
+        {
+          "paso": 2,
+          "proceso": "Carga de agua",
+          "instruccion": "Colocar 1,360 g de agua desmineralizada en el recipiente principal."
+        },
+        {
+          "paso": 3,
+          "proceso": "Calentamiento",
+          "instruccion": "Calentar el agua hasta alcanzar una temperatura de 65–70 °C sin permitir ebullición."
+        },
+        {
+          "paso": 4,
+          "proceso": "Preparación de fase grasa",
+          "instruccion": "En un recipiente aparte, agregar 420 g de Dehyquart Q60 y 180 g de alcohol cetílico."
+        },
+        {
+          "paso": 5,
+          "proceso": "Fusión",
+          "instruccion": "Calentar la mezcla anterior hasta fundir completamente el alcohol cetílico y obtener una fase uniforme."
+        },
+        {
+          "paso": 6,
+          "proceso": "Incorporación",
+          "instruccion": "Agregar lentamente la fase grasa/catiónica sobre el agua caliente mientras se mantiene agitación constante."
+        },
+        {
+          "paso": 7,
+          "proceso": "Homogeneización",
+          "instruccion": "Mezclar continuamente durante 15–20 minutos hasta obtener una emulsión blanca homogénea y sin grumos."
+        },
+        {
+          "paso": 8,
+          "proceso": "Enfriamiento",
+          "instruccion": "Reducir la temperatura de la mezcla hasta aproximadamente 45 °C manteniendo agitación suave."
+        },
+        {
+          "paso": 9,
+          "proceso": "Ajuste de pH",
+          "instruccion": "Agregar ácido cítrico poco a poco hasta alcanzar un pH entre 4.0 y 5.0."
+        },
+        {
+          "paso": 10,
+          "proceso": "Conservación",
+          "instruccion": "Incorporar el conservador compatible y mezclar durante 2–3 minutos hasta integrar completamente."
+        },
+        {
+          "paso": 11,
+          "proceso": "Reposo",
+          "instruccion": "Dejar reposar el producto durante 24 horas para desarrollar viscosidad y estabilidad final."
+        },
+        {
+          "paso": 12,
+          "proceso": "Envasado",
+          "instruccion": "Envasar la suavipasta en recipientes limpios y perfectamente secos."
+        }
+      ],
+      "precios": []
+    },
+    {
+      "nombre": "Suavipasta 1Kg V2",
+      "descripcion": "",
+      "enfoque": "",
+      "caracteristicas": "",
+      "usoRecomendado": "",
+      "densidadTeorica": 1.02,
+      "volumenReferenciaLitros": 1.0,
+      "loteReferenciaLitros": null,
+      "costoTotalFormula": 90.3,
+      "costoProduccion": null,
+      "costoFinal": null,
+      "adicionales": null,
+      "margenObjetivoPct": null,
+      "ingredientes": [
+        {
+          "nombreMp": "Agua desmineralizada",
+          "cantidad": 1000.0,
+          "unidad": "g",
+          "precioUnitario": 0.05,
+          "porcentaje": 57.0776
+        },
+        {
+          "nombreMp": "Dehyquart Q60",
+          "cantidad": 375.0,
+          "unidad": "g",
+          "precioUnitario": 95.0,
+          "porcentaje": 21.4041
+        },
+        {
+          "nombreMp": "Alcohol cetílico",
+          "cantidad": 375.0,
+          "unidad": "g",
+          "precioUnitario": 115.0,
+          "porcentaje": 21.4041
+        },
+        {
+          "nombreMp": "Energía / gas",
+          "cantidad": 1.0,
+          "unidad": "lote",
+          "precioUnitario": 3.5,
+          "porcentaje": 0.0571
+        },
+        {
+          "nombreMp": "Mano de obra básica",
+          "cantidad": 1.0,
+          "unidad": "lote",
+          "precioUnitario": 8.0,
+          "porcentaje": 0.0571
+        }
+      ],
+      "procedimientos": [
+        {
+          "paso": 1,
+          "proceso": "Sanitización",
+          "instruccion": "Limpiar y desinfectar todos los recipientes, agitadores y utensilios antes de iniciar el proceso."
+        },
+        {
+          "paso": 2,
+          "proceso": "Carga de agua",
+          "instruccion": "Colocar 1,360 g de agua desmineralizada en el recipiente principal."
+        },
+        {
+          "paso": 3,
+          "proceso": "Calentamiento",
+          "instruccion": "Calentar el agua hasta alcanzar una temperatura de 65–70 °C sin permitir ebullición."
+        },
+        {
+          "paso": 4,
+          "proceso": "Preparación de fase grasa",
+          "instruccion": "En un recipiente aparte, agregar 420 g de Dehyquart Q60 y 180 g de alcohol cetílico."
+        },
+        {
+          "paso": 5,
+          "proceso": "Fusión",
+          "instruccion": "Calentar la mezcla anterior hasta fundir completamente el alcohol cetílico y obtener una fase uniforme."
+        },
+        {
+          "paso": 6,
+          "proceso": "Incorporación",
+          "instruccion": "Agregar lentamente la fase grasa/catiónica sobre el agua caliente mientras se mantiene agitación constante."
+        },
+        {
+          "paso": 7,
+          "proceso": "Homogeneización",
+          "instruccion": "Mezclar continuamente durante 15–20 minutos hasta obtener una emulsión blanca homogénea y sin grumos."
+        },
+        {
+          "paso": 8,
+          "proceso": "Enfriamiento",
+          "instruccion": "Reducir la temperatura de la mezcla hasta aproximadamente 45 °C manteniendo agitación suave."
+        },
+        {
+          "paso": 9,
+          "proceso": "Ajuste de pH",
+          "instruccion": "Agregar ácido cítrico poco a poco hasta alcanzar un pH entre 4.0 y 5.0."
+        },
+        {
+          "paso": 10,
+          "proceso": "Conservación",
+          "instruccion": "Incorporar el conservador compatible y mezclar durante 2–3 minutos hasta integrar completamente."
+        },
+        {
+          "paso": 11,
+          "proceso": "Reposo",
+          "instruccion": "Dejar reposar el producto durante 24 horas para desarrollar viscosidad y estabilidad final."
+        },
+        {
+          "paso": 12,
+          "proceso": "Envasado",
+          "instruccion": "Envasar la suavipasta en recipientes limpios y perfectamente secos."
+        }
+      ],
+      "precios": []
+    },
+    {
+      "nombre": "Suavizante Telas 1L",
+      "descripcion": "1) Suavizante económico — 1 L",
+      "enfoque": "",
+      "caracteristicas": "20.0\n19000\n800\n200",
+      "usoRecomendado": "",
+      "densidadTeorica": 1.02,
+      "volumenReferenciaLitros": 1.0,
+      "loteReferenciaLitros": null,
+      "costoTotalFormula": 6.085,
+      "costoProduccion": null,
+      "costoFinal": null,
+      "adicionales": null,
+      "margenObjetivoPct": null,
+      "ingredientes": [
+        {
+          "nombreMp": "Agua de red o purificada",
+          "cantidad": 950.0,
+          "unidad": "ml",
+          "precioUnitario": 0.05,
+          "porcentaje": 94.7867
+        },
+        {
+          "nombreMp": "Suavipasta base",
+          "cantidad": 40.0,
+          "unidad": "g",
+          "precioUnitario": 45.0,
+          "porcentaje": 3.991
+        },
+        {
+          "nombreMp": "Fragancia",
+          "cantidad": 10.0,
+          "unidad": "g",
+          "precioUnitario": 402.0,
+          "porcentaje": 0.9978
+        },
+        {
+          "nombreMp": "Conservador",
+          "cantidad": 1.0,
+          "unidad": "g",
+          "precioUnitario": 125.0,
+          "porcentaje": 0.0998
+        },
+        {
+          "nombreMp": "Colorante",
+          "cantidad": 0.25,
+          "unidad": "g",
+          "precioUnitario": 150.0,
+          "porcentaje": 0.0249
+        },
+        {
+          "nombreMp": "Antiespumante",
+          "cantidad": 1.0,
+          "unidad": "g",
+          "precioUnitario": 55.0,
+          "porcentaje": 0.0998
+        }
+      ],
+      "procedimientos": [],
+      "precios": []
+    },
+    {
+      "nombre": "Detergente liquido Premium",
+      "descripcion": "",
+      "enfoque": "Enfoque: mayor poder detergente.",
+      "caracteristicas": "Detergente líquido alta limpieza / ropa difícil\nCaracterísticas:\nMayor concentración de activos\nMás remoción de grasa corporal\nMejor desempeño en agua fría\nMayor acción contra suciedad adherida\nEspuma más abundante y estable\nMejor desempeño en ropa cargada\nmecánicos\ntalleres\nrestaurantes\ntrabajadores de campo\nfamilias con niños\nPerfil del cliente:\n“Necesito algo más fuerte porque mi ropa termina realmente sucia.”",
+      "usoRecomendado": "Uso recomendado:\n✅ Uniformes de trabajo\n✅ Ropa deportiva\n✅ Mezclilla\n✅ Toallas\n✅ Calcetas\n✅ Ropa con sudor\n✅ Ropa de niños\n✅ Manteles/trapos de cocina\nMás adecuada para:",
+      "densidadTeorica": 1.02,
+      "volumenReferenciaLitros": 1.0,
+      "loteReferenciaLitros": null,
+      "costoTotalFormula": 12.51305,
+      "costoProduccion": null,
+      "costoFinal": null,
+      "adicionales": null,
+      "margenObjetivoPct": null,
+      "ingredientes": [
+        {
+          "nombreMp": "Agua desmineralizada / purificada",
+          "cantidad": 721.0,
+          "unidad": "g",
+          "precioUnitario": 0.05,
+          "porcentaje": 72.1
+        },
+        {
+          "nombreMp": "SLES / LESS 28%",
+          "cantidad": 165.0,
+          "unidad": "g",
+          "precioUnitario": 25.0,
+          "porcentaje": 16.5
+        },
+        {
+          "nombreMp": "Detercon pH 7",
+          "cantidad": 45.0,
+          "unidad": "g",
+          "precioUnitario": 13.0,
+          "porcentaje": 4.5
+        },
+        {
+          "nombreMp": "Alcohol etoxilado 7–9",
+          "cantidad": 40.0,
+          "unidad": "g",
+          "precioUnitario": 115.0,
+          "porcentaje": 4.0
+        },
+        {
+          "nombreMp": "Amida de coco",
+          "cantidad": 10.0,
+          "unidad": "g",
+          "precioUnitario": 75.0,
+          "porcentaje": 1.0
+        },
+        {
+          "nombreMp": "Óxido de amina",
+          "cantidad": 7.0,
+          "unidad": "g",
+          "precioUnitario": 55.0,
+          "porcentaje": 0.7
+        },
+        {
+          "nombreMp": "EDTA",
+          "cantidad": 2.0,
+          "unidad": "g",
+          "precioUnitario": 91.0,
+          "porcentaje": 0.2
+        },
+        {
+          "nombreMp": "Conservador",
+          "cantidad": 1.0,
+          "unidad": "g",
+          "precioUnitario": 125.0,
+          "porcentaje": 0.1
+        },
+        {
+          "nombreMp": "Esencia",
+          "cantidad": 6.0,
+          "unidad": "g",
+          "precioUnitario": 281.0,
+          "porcentaje": 0.6
+        },
+        {
+          "nombreMp": "Sal refinada",
+          "cantidad": 3.0,
+          "unidad": "g",
+          "precioUnitario": 13.0,
+          "porcentaje": 0.3
+        }
+      ],
+      "procedimientos": [
+        {
+          "paso": 1,
+          "proceso": "Sanitización",
+          "instruccion": "Limpiar y desinfectar recipientes, agitador y utensilios."
+        },
+        {
+          "paso": 2,
+          "proceso": "Carga de agua",
+          "instruccion": "Agregar 80% del agua al tanque principal."
+        },
+        {
+          "paso": 3,
+          "proceso": "EDTA",
+          "instruccion": "Disolver completamente el EDTA en el agua."
+        },
+        {
+          "paso": 4,
+          "proceso": "LESS 28%",
+          "instruccion": "Incorporar lentamente el LESS con agitación suave."
+        },
+        {
+          "paso": 5,
+          "proceso": "Detercon",
+          "instruccion": "Agregar Detercon poco a poco y mezclar hasta homogeneizar."
+        },
+        {
+          "paso": 6,
+          "proceso": "Alcohol etoxilado",
+          "instruccion": "Agregar el alcohol etoxilado y mezclar 5–8 minutos."
+        },
+        {
+          "paso": 7,
+          "proceso": "Amida de coco",
+          "instruccion": "Incorporar la amida de coco lentamente."
+        },
+        {
+          "paso": 8,
+          "proceso": "Óxido de amina",
+          "instruccion": "Agregar el óxido de amina y mezclar uniformemente."
+        },
+        {
+          "paso": 9,
+          "proceso": "Conservador",
+          "instruccion": "Agregar el conservador y mezclar 3 minutos."
+        },
+        {
+          "paso": 10,
+          "proceso": "Esencia/color",
+          "instruccion": "Añadir esencia y colorante. Mezclar suavemente."
+        },
+        {
+          "paso": 11,
+          "proceso": "pH",
+          "instruccion": "Medir pH y ajustar a 7.8–8.5."
+        },
+        {
+          "paso": 12,
+          "proceso": "Viscosidad",
+          "instruccion": "Agregar sal disuelta poco a poco hasta lograr consistencia deseada."
+        },
+        {
+          "paso": 13,
+          "proceso": "Ajuste final",
+          "instruccion": "Completar con agua hasta 1 kg / 1 L final."
+        },
+        {
+          "paso": 14,
+          "proceso": "Reposo",
+          "instruccion": "Dejar reposar 24 horas antes de envasar o vender."
+        }
+      ],
+      "precios": []
+    },
+    {
+      "nombre": "Detergente liquido Economico",
+      "descripcion": "",
+      "enfoque": "Enfoque: lavado frecuente sin maltratar.",
+      "caracteristicas": "Detergente líquido uso diario / cuidado de color\nCaracterísticas:\nLimpieza equilibrada\nMayor suavidad en fibras\nBuena espuma\nFácil enjuague\nMenor concentración de tensioactivos\nIdeal para lavado frecuente\nMejor costo por carga\nMenos indicada para:\ngrasa pesada\nropa industrial\nmanchas difíciles\nPerfil del cliente:\n“Quiero un detergente que lave bien, huela bien y me rinda para toda la ropa de la familia.”",
+      "usoRecomendado": "Uso recomendado:\n✅ Playeras\n✅ Camisas\n✅ Uniformes escolares con suciedad ligera\n✅ Ropa interior\n✅ Ropa de cama\n✅ Prendas de color\n✅ Lavado diario",
+      "densidadTeorica": 1.02,
+      "volumenReferenciaLitros": 1.0,
+      "loteReferenciaLitros": null,
+      "costoTotalFormula": 10.7142,
+      "costoProduccion": null,
+      "costoFinal": null,
+      "adicionales": null,
+      "margenObjetivoPct": null,
+      "ingredientes": [
+        {
+          "nombreMp": "Agua desmineralizada o purificada",
+          "cantidad": 764.0,
+          "unidad": "g",
+          "precioUnitario": 0.05,
+          "porcentaje": 76.4
+        },
+        {
+          "nombreMp": "LESS / SLES 28%",
+          "cantidad": 135.0,
+          "unidad": "g",
+          "precioUnitario": 25.0,
+          "porcentaje": 13.5
+        },
+        {
+          "nombreMp": "Detercon pH 7",
+          "cantidad": 40.0,
+          "unidad": "g",
+          "precioUnitario": 13.0,
+          "porcentaje": 4.0
+        },
+        {
+          "nombreMp": "Alcohol etoxilado 7–9",
+          "cantidad": 35.0,
+          "unidad": "g",
+          "precioUnitario": 115.0,
+          "porcentaje": 3.5
+        },
+        {
+          "nombreMp": "Amida de coco",
+          "cantidad": 9.0,
+          "unidad": "g",
+          "precioUnitario": 75.0,
+          "porcentaje": 0.9
+        },
+        {
+          "nombreMp": "Óxido de amina",
+          "cantidad": 6.0,
+          "unidad": "g",
+          "precioUnitario": 55.0,
+          "porcentaje": 0.6
+        },
+        {
+          "nombreMp": "EDTA",
+          "cantidad": 2.0,
+          "unidad": "g",
+          "precioUnitario": 91.0,
+          "porcentaje": 0.2
+        },
+        {
+          "nombreMp": "Conservador",
+          "cantidad": 1.0,
+          "unidad": "g",
+          "precioUnitario": 125.0,
+          "porcentaje": 0.1
+        },
+        {
+          "nombreMp": "Esencia",
+          "cantidad": 5.0,
+          "unidad": "g",
+          "precioUnitario": 281.0,
+          "porcentaje": 0.5
+        },
+        {
+          "nombreMp": "Sal refinada",
+          "cantidad": 3.0,
+          "unidad": "g",
+          "precioUnitario": 13.0,
+          "porcentaje": 0.3
+        }
+      ],
+      "procedimientos": [
+        {
+          "paso": 1,
+          "proceso": "Sanitización",
+          "instruccion": "Limpiar y desinfectar recipientes, agitador y utensilios."
+        },
+        {
+          "paso": 2,
+          "proceso": "Carga de agua",
+          "instruccion": "Agregar 80% del agua al tanque principal."
+        },
+        {
+          "paso": 3,
+          "proceso": "EDTA",
+          "instruccion": "Disolver completamente el EDTA en el agua."
+        },
+        {
+          "paso": 4,
+          "proceso": "LESS 28%",
+          "instruccion": "Incorporar lentamente el LESS con agitación suave."
+        },
+        {
+          "paso": 5,
+          "proceso": "Detercon",
+          "instruccion": "Agregar Detercon poco a poco y mezclar hasta homogeneizar."
+        },
+        {
+          "paso": 6,
+          "proceso": "Alcohol etoxilado",
+          "instruccion": "Agregar el alcohol etoxilado y mezclar 5–8 minutos."
+        },
+        {
+          "paso": 7,
+          "proceso": "Amida de coco",
+          "instruccion": "Incorporar la amida de coco lentamente."
+        },
+        {
+          "paso": 8,
+          "proceso": "Óxido de amina",
+          "instruccion": "Agregar el óxido de amina y mezclar uniformemente."
+        },
+        {
+          "paso": 9,
+          "proceso": "Conservador",
+          "instruccion": "Agregar el conservador y mezclar 3 minutos."
+        },
+        {
+          "paso": 10,
+          "proceso": "Esencia/color",
+          "instruccion": "Añadir esencia y colorante. Mezclar suavemente."
+        },
+        {
+          "paso": 11,
+          "proceso": "pH",
+          "instruccion": "Medir pH y ajustar a 7.8–8.5."
+        },
+        {
+          "paso": 12,
+          "proceso": "Viscosidad",
+          "instruccion": "Agregar sal disuelta poco a poco hasta lograr consistencia deseada."
+        },
+        {
+          "paso": 13,
+          "proceso": "Ajuste final",
+          "instruccion": "Completar con agua hasta 1 kg / 1 L final."
+        },
+        {
+          "paso": 14,
+          "proceso": "Reposo",
+          "instruccion": "Dejar reposar 24 horas antes de envasar o vender."
+        }
+      ],
+      "precios": []
+    },
+    {
+      "nombre": "Cloro Domestico",
+      "descripcion": "",
+      "enfoque": "",
+      "caracteristicas": "",
+      "usoRecomendado": "",
+      "densidadTeorica": 1.02,
+      "volumenReferenciaLitros": 1.0,
+      "loteReferenciaLitros": null,
+      "costoTotalFormula": 5.18825,
+      "costoProduccion": null,
+      "costoFinal": null,
+      "adicionales": null,
+      "margenObjetivoPct": null,
+      "ingredientes": [
+        {
+          "nombreMp": "Hipoclorito de sodio al 13%",
+          "cantidad": 385.0,
+          "unidad": "mL",
+          "precioUnitario": 9.5,
+          "porcentaje": 38.4232
+        },
+        {
+          "nombreMp": "Agua desmineralizada",
+          "cantidad": 615.0,
+          "unidad": "mL",
+          "precioUnitario": 0.05,
+          "porcentaje": 61.3772
+        },
+        {
+          "nombreMp": "Energía / mezcla",
+          "cantidad": 1.0,
+          "unidad": "lote",
+          "precioUnitario": 0.5,
+          "porcentaje": 0.0998
+        },
+        {
+          "nombreMp": "Mano de obra",
+          "cantidad": 1.0,
+          "unidad": "lote",
+          "precioUnitario": 1.0,
+          "porcentaje": 0.0998
+        }
+      ],
+      "procedimientos": [
+        {
+          "paso": 1,
+          "proceso": "Seguridad",
+          "instruccion": "Utilizar guantes, lentes y trabajar en lugar ventilado."
+        },
+        {
+          "paso": 2,
+          "proceso": "Recipiente",
+          "instruccion": "Usar únicamente recipientes plásticos HDPE limpios."
+        },
+        {
+          "paso": 3,
+          "proceso": "Carga de agua",
+          "instruccion": "Colocar primero el agua desmineralizada."
+        },
+        {
+          "paso": 4,
+          "proceso": "Incorporación",
+          "instruccion": "Agregar lentamente el hipoclorito sobre el agua."
+        },
+        {
+          "paso": 5,
+          "proceso": "Mezcla",
+          "instruccion": "Mezclar suavemente sin agitación excesiva."
+        },
+        {
+          "paso": 6,
+          "proceso": "Envasado",
+          "instruccion": "Envasar en recipientes opacos o blancos."
+        },
+        {
+          "paso": 7,
+          "proceso": "Etiquetado",
+          "instruccion": "Indicar “No mezclar con ácidos, amoníaco ni otros limpiadores”."
+        },
+        {
+          "paso": 8,
+          "proceso": "Almacenamiento",
+          "instruccion": "Mantener lejos del calor y la luz solar."
+        }
+      ],
+      "precios": [
+        {
+          "concepto": "1 L",
+          "costoReferencia": 16.0,
+          "precioMin": 24.0,
+          "precioMax": 30.0,
+          "margenTexto": "",
+          "margenPct": null
+        },
+        {
+          "concepto": "3 L",
+          "costoReferencia": 45.0,
+          "precioMin": 70.0,
+          "precioMax": 85.0,
+          "margenTexto": "",
+          "margenPct": null
+        },
+        {
+          "concepto": "5 L",
+          "costoReferencia": 70.0,
+          "precioMin": 110.0,
+          "precioMax": 135.0,
+          "margenTexto": "",
+          "margenPct": null
+        },
+        {
+          "concepto": "Granel 20 L",
+          "costoReferencia": 300.0,
+          "precioMin": null,
+          "precioMax": null,
+          "margenTexto": "",
+          "margenPct": null
+        }
+      ]
+    },
+    {
+      "nombre": "Aromatizante",
+      "descripcion": "",
+      "enfoque": "",
+      "caracteristicas": "",
+      "usoRecomendado": "",
+      "densidadTeorica": 1.02,
+      "volumenReferenciaLitros": 1.0,
+      "loteReferenciaLitros": null,
+      "costoTotalFormula": 26.2715,
+      "costoProduccion": null,
+      "costoFinal": null,
+      "adicionales": null,
+      "margenObjetivoPct": null,
+      "ingredientes": [
+        {
+          "nombreMp": "Agua desmineralizada",
+          "cantidad": 830.0,
+          "unidad": "mL",
+          "precioUnitario": 0.05,
+          "porcentaje": 83.0665
+        },
+        {
+          "nombreMp": "Alcohol etílico / isopropílico",
+          "cantidad": 80.0,
+          "unidad": "mL",
+          "precioUnitario": 37.0,
+          "porcentaje": 8.0064
+        },
+        {
+          "nombreMp": "Fragancia premium",
+          "cantidad": 40.0,
+          "unidad": "mL",
+          "precioUnitario": 402.0,
+          "porcentaje": 4.0032
+        },
+        {
+          "nombreMp": "Solubilizante no iónico(Tween 20)",
+          "cantidad": 45.0,
+          "unidad": "mL",
+          "precioUnitario": 98.0,
+          "porcentaje": 4.5036
+        },
+        {
+          "nombreMp": "Conservador",
+          "cantidad": 2.0,
+          "unidad": "g",
+          "precioUnitario": 125.0,
+          "porcentaje": 0.2002
+        },
+        {
+          "nombreMp": "Colorante",
+          "cantidad": 0.2,
+          "unidad": "g",
+          "precioUnitario": 150.0,
+          "porcentaje": 0.02
+        },
+        {
+          "nombreMp": "Energía / mezcla",
+          "cantidad": 1.0,
+          "unidad": "lote",
+          "precioUnitario": 1.0,
+          "porcentaje": 0.1001
+        },
+        {
+          "nombreMp": "Mano de obra",
+          "cantidad": 1.0,
+          "unidad": "lote",
+          "precioUnitario": 1.5,
+          "porcentaje": 0.1001
+        }
+      ],
+      "procedimientos": [
+        {
+          "paso": 1,
+          "proceso": "Sanitización",
+          "instruccion": "Limpiar y desinfectar recipiente, agitador y utensilios."
+        },
+        {
+          "paso": 2,
+          "proceso": "Premezcla aromática",
+          "instruccion": "Mezclar fragancia con solubilizante hasta integrar completamente."
+        },
+        {
+          "paso": 3,
+          "proceso": "Alcohol",
+          "instruccion": "Agregar alcohol a la premezcla y mezclar."
+        },
+        {
+          "paso": 4,
+          "proceso": "Carga de agua",
+          "instruccion": "Colocar el agua en el recipiente principal."
+        },
+        {
+          "paso": 5,
+          "proceso": "Incorporación",
+          "instruccion": "Agregar la premezcla lentamente al agua con agitación moderada."
+        },
+        {
+          "paso": 6,
+          "proceso": "Conservador",
+          "instruccion": "Agregar conservador y mezclar 3–5 minutos."
+        },
+        {
+          "paso": 7,
+          "proceso": "Color",
+          "instruccion": "Añadir colorante mínimo."
+        },
+        {
+          "paso": 8,
+          "proceso": "Reposo",
+          "instruccion": "Dejar reposar 24 horas."
+        },
+        {
+          "paso": 9,
+          "proceso": "Filtrado",
+          "instruccion": "Filtrar si aparece turbidez o sedimento."
+        },
+        {
+          "paso": 10,
+          "proceso": "Envasado",
+          "instruccion": "Envasar en atomizador o garrafa limpia para refill."
+        }
+      ],
+      "precios": [
+        {
+          "concepto": "1 L",
+          "costoReferencia": 60.0,
+          "precioMin": 75.0,
+          "precioMax": 95.0,
+          "margenTexto": "",
+          "margenPct": null
+        },
+        {
+          "concepto": "3 L",
+          "costoReferencia": 165.0,
+          "precioMin": 220.0,
+          "precioMax": 270.0,
+          "margenTexto": "",
+          "margenPct": null
+        },
+        {
+          "concepto": "5 L",
+          "costoReferencia": 260.0,
+          "precioMin": 360.0,
+          "precioMax": 450.0,
+          "margenTexto": "",
+          "margenPct": null
+        },
+        {
+          "concepto": "Granel 20 L",
+          "costoReferencia": 1.0,
+          "precioMin": null,
+          "precioMax": null,
+          "margenTexto": "",
+          "margenPct": null
+        }
+      ]
+    },
+    {
+      "nombre": "Jabón Manos",
+      "descripcion": "",
+      "enfoque": "",
+      "caracteristicas": "",
+      "usoRecomendado": "",
+      "densidadTeorica": 1.02,
+      "volumenReferenciaLitros": 1.0,
+      "loteReferenciaLitros": null,
+      "costoTotalFormula": null,
+      "costoProduccion": null,
+      "costoFinal": null,
+      "adicionales": null,
+      "margenObjetivoPct": null,
+      "ingredientes": [
+        {
+          "nombreMp": "Agua purificada",
+          "cantidad": 794.0,
+          "unidad": "ml",
+          "precioUnitario": 0.05,
+          "porcentaje": 79.4
+        },
+        {
+          "nombreMp": "SLES 28%",
+          "cantidad": 120.0,
+          "unidad": "g",
+          "precioUnitario": 25.0,
+          "porcentaje": 12.0
+        },
+        {
+          "nombreMp": "Cocamidopropyl Betaine",
+          "cantidad": 30.0,
+          "unidad": "g",
+          "precioUnitario": 37.0,
+          "porcentaje": 3.0
+        },
+        {
+          "nombreMp": "Cocoamida DEA",
+          "cantidad": 20.0,
+          "unidad": "g",
+          "precioUnitario": 75.0,
+          "porcentaje": 2.0
+        },
+        {
+          "nombreMp": "Glicerina",
+          "cantidad": 20.0,
+          "unidad": "g",
+          "precioUnitario": 56.0,
+          "porcentaje": 2.0
+        },
+        {
+          "nombreMp": "EDTA Disódico",
+          "cantidad": 1.0,
+          "unidad": "g",
+          "precioUnitario": 98.0,
+          "porcentaje": 0.1
+        },
+        {
+          "nombreMp": "Conservador",
+          "cantidad": 2.0,
+          "unidad": "g",
+          "precioUnitario": 125.0,
+          "porcentaje": 0.2
+        },
+        {
+          "nombreMp": "Fragancia",
+          "cantidad": 3.0,
+          "unidad": "g",
+          "precioUnitario": 402.0,
+          "porcentaje": 0.3
+        },
+        {
+          "nombreMp": "Cloruro de Sodio",
+          "cantidad": 10.0,
+          "unidad": "g",
+          "precioUnitario": 13.0,
+          "porcentaje": 1.0
+        }
+      ],
+      "procedimientos": [],
+      "precios": []
+    },
+    {
+      "nombre": "Lavatrastes Liquido",
+      "descripcion": "Fórmula Comercial Balanceada — Lavatrastes Premium Rendidor (1 L)",
+      "enfoque": "",
+      "caracteristicas": "427.9531013\n401.8584\n362.4605176\n219.1954909\n178.6037333",
+      "usoRecomendado": "",
+      "densidadTeorica": 1.02,
+      "volumenReferenciaLitros": 1.0,
+      "loteReferenciaLitros": null,
+      "costoTotalFormula": null,
+      "costoProduccion": null,
+      "costoFinal": null,
+      "adicionales": null,
+      "margenObjetivoPct": null,
+      "ingredientes": [
+        {
+          "nombreMp": "Agua",
+          "cantidad": 488.0,
+          "unidad": "g",
+          "precioUnitario": 0.06,
+          "porcentaje": 49.0452
+        },
+        {
+          "nombreMp": "EDTA",
+          "cantidad": 1.0,
+          "unidad": "g",
+          "precioUnitario": 95.0,
+          "porcentaje": 0.1005
+        },
+        {
+          "nombreMp": "Detercón",
+          "cantidad": 250.0,
+          "unidad": "g",
+          "precioUnitario": 13.0,
+          "porcentaje": 25.1256
+        },
+        {
+          "nombreMp": "LESS al 28%",
+          "cantidad": 205.0,
+          "unidad": "g",
+          "precioUnitario": 25.0,
+          "porcentaje": 20.603
+        },
+        {
+          "nombreMp": "Amida de coco",
+          "cantidad": 28.0,
+          "unidad": "g",
+          "precioUnitario": 73.0,
+          "porcentaje": 2.8141
+        },
+        {
+          "nombreMp": "Óxido de amina",
+          "cantidad": 15.0,
+          "unidad": "g",
+          "precioUnitario": 55.0,
+          "porcentaje": 1.5075
+        },
+        {
+          "nombreMp": "Conservador",
+          "cantidad": 1.0,
+          "unidad": "g",
+          "precioUnitario": 125.0,
+          "porcentaje": 0.1005
+        },
+        {
+          "nombreMp": "Esencia",
+          "cantidad": 3.0,
+          "unidad": "g",
+          "precioUnitario": 402.0,
+          "porcentaje": 0.3015
+        },
+        {
+          "nombreMp": "Color",
+          "cantidad": 1.0,
+          "unidad": "g",
+          "precioUnitario": 250.0,
+          "porcentaje": 0.1005
+        },
+        {
+          "nombreMp": "Sal",
+          "cantidad": 2.0,
+          "unidad": "g",
+          "precioUnitario": 13.0,
+          "porcentaje": 0.201
+        },
+        {
+          "nombreMp": "Merma / producción",
+          "cantidad": 1.0,
+          "unidad": "L",
+          "precioUnitario": null,
+          "porcentaje": 0.1005
+        }
+      ],
+      "procedimientos": [],
+      "precios": [
+        {
+          "concepto": "Granel 1.0 L",
+          "costoReferencia": 13.39528,
+          "precioMin": 34.79293506,
+          "precioMax": 34.79293506,
+          "precioPromedio": 34.79293506,
+          "margenPct": 61.5
+        },
+        {
+          "concepto": "Granel 5.0 L",
+          "costoReferencia": 66.9764,
+          "precioMin": 167.441,
+          "precioMax": 167.441,
+          "precioPromedio": 167.441,
+          "margenPct": 60.0
+        },
+        {
+          "concepto": "Granel 10.0 L",
+          "costoReferencia": 133.9528,
+          "precioMin": 315.1830588,
+          "precioMax": 315.1830588,
+          "precioPromedio": 315.1830588,
+          "margenPct": 57.49999999999999
+        },
+        {
+          "concepto": "Granel 20.0 L",
+          "costoReferencia": 267.9056,
+          "precioMin": 487.1010909,
+          "precioMax": 487.1010909,
+          "precioPromedio": 487.1010909,
+          "margenPct": 45.0
+        },
+        {
+          "concepto": "Granel 50.0 L",
+          "costoReferencia": 669.764,
+          "precioMin": 1116.273333,
+          "precioMax": 1116.273333,
+          "precioPromedio": 1116.273333,
+          "margenPct": 40.0
+        }
+      ]
+    }
+  ]
+}

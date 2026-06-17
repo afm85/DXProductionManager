@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Producción — DXClean Production Manager</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="lotes">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main">
+      <div class="topbar">
+        <button type="button" id="menu-toggle" class="menu-btn" aria-label="Abrir menú">☰</button>
+        <strong>Producción</strong>
+      </div>
+
+      <header class="page-header page-toolbar">
+        <div>
+          <h1>Lotes de producción</h1>
+          <p>Cree órdenes de pesaje al instante. El preview se actualiza automáticamente.</p>
+        </div>
+      </header>
+
+      <section class="card quick-create no-print">
+        <div class="card__header">Nueva orden de pesaje</div>
+        <div class="card__body">
+          <div class="inline-fields">
+            <div class="form-group">
+              <label for="lote-producto">Producto *</label>
+              <select id="lote-producto"><option value="">— Seleccione —</option></select>
+            </div>
+            <div class="form-group">
+              <label for="lote-litros">Litros *</label>
+              <input type="number" id="lote-litros" step="0.0001" min="0.0001" value="100">
+            </div>
+          </div>
+          <div class="litros-presets" id="litros-presets">
+            <span class="litros-presets__label">Rápido:</span>
+            <button type="button" class="btn btn--ghost btn--sm preset-litros" data-litros="100">100 L</button>
+            <button type="button" class="btn btn--ghost btn--sm preset-litros" data-litros="500">500 L</button>
+            <button type="button" class="btn btn--ghost btn--sm preset-litros" data-litros="1000">1000 L</button>
+          </div>
+          <div id="stock-alert" hidden class="context-box stock-alert"></div>
+          <div id="pesaje-preview" class="pesaje-preview"><p class="hint">Seleccione producto y litros para ver el pesaje.</p></div>
+          <div class="btn-group">
+            <button type="button" class="btn btn--primary" id="btn-lote-crear" disabled>Crear lote</button>
+            <button type="button" class="btn btn--secondary" id="btn-lote-crear-print" disabled>Crear e imprimir</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__body">
+          <div id="catalog-lotes"></div>
+        </div>
+      </section>
+
+      <div id="hoja-ruta" class="print-sheet" hidden></div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app-core.js"></script>
+  <script src="js/formula-calc.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/lotes.js"></script>
+</body>
+</html>
