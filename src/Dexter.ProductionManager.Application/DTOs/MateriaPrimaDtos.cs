@@ -19,4 +19,4 @@ public record UpdateMateriaPrimaRequest(
     decimal CostoPorKg,
     decimal PuntoReorden);
 
-public record AjusteStockRequest(decimal CantidadKg, string Motivo);
+public record AjusteStockRequest(decimal CantidadKg, string? Motivo = null);

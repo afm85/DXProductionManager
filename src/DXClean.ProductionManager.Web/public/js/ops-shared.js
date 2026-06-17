@@ -26,10 +26,12 @@ const DXCleanOps = (() => {
     }
   }
 
-  async function ajustarStock(materiaId, qty, onRefresh) {
+  async function ajustarStock(materiaId, qty, onRefresh, motivo = null) {
     if (!qty) { DXCleanUI.toast('Indique cantidad.', 'warning'); return false; }
     try {
-      await DXCleanApi.ajustarStock(materiaId, { cantidadKg: qty });
+      const payload = { cantidadKg: qty };
+      if (motivo) payload.motivo = motivo;
+      await DXCleanApi.ajustarStock(materiaId, payload);
       DXCleanUI.toast('Stock actualizado.', 'success');
       await onRefresh?.();
       return true;

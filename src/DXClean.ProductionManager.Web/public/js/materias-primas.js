@@ -167,7 +167,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   async function quickAdjust(m, qty) {
-    await DXCleanOps.ajustarStock(m.id, qty, cargar);
+    const label = qty > 0 ? 'Ingreso rápido (+)' : 'Salida rápida (−)';
+    await DXCleanOps.ajustarStock(m.id, qty, cargar, label);
   }
 
   async function guardar(id) {

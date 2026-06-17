@@ -12,7 +12,12 @@ const DXCleanApi = (() => {
       let message = `Error ${res.status}`;
       try {
         const body = await res.json();
-        message = body.error || body.title || message;
+        if (body.errors) {
+          const first = Object.values(body.errors).flat()[0];
+          if (first) message = first;
+        } else {
+          message = body.error || body.title || message;
+        }
       } catch { /* ignore */ }
       throw new Error(message);
     }
