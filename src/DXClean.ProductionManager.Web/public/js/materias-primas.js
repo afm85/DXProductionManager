@@ -21,7 +21,6 @@ document.addEventListener('DOMContentLoaded', () => {
       { id: 'ok', label: 'OK', match: m => !m.requiereReabastecimiento }
     ],
     onAdd: () => openQuickForm(null),
-    onRowDblClick: (item) => openEditDialog(item),
     filterFn: (m, q) => {
       if (productoFilter && m.productoIds && !m.productoIds.includes(productoFilter)) return false;
       const blob = [m.nombre, m.stockActualKg, m.costoPorKg, m.puntoReorden].join(' ').toLowerCase();
@@ -55,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupStockAddInputs();
   cargar().then(handleDeepLinks);
   DXCleanApp.renderBreadcrumb();
-  DXCleanApp.showPageTip('materias', 'Ingrese Kg en «Agregar Stock» y pulse Enter para confirmar.');
+  DXCleanApp.showPageTip('materias', 'Columna «Agregar Stock»: escriba Kg y Enter para confirmar.');
 
   function setupStockAddInputs() {
     catalogRoot.addEventListener('keydown', (e) => {
