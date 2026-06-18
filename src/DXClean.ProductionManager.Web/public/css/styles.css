@@ -1322,7 +1322,16 @@ body.dialog-open { overflow: hidden; }
 
 .text-warning { color: var(--warning); font-weight: 600; }
 
+.input-stock-add {
+  width: 6.5rem;
+  min-height: 38px;
+  text-align: right;
+}
+
+.catalog__inline-input { max-width: 100%; }
+
 @media (max-width: 600px) {
   .grid-2 { grid-template-columns: 1fr; }
   .task-row__actions { flex-wrap: wrap; }
+  .input-stock-add { width: 100%; }
 }

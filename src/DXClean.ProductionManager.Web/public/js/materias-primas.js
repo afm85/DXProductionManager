@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   let catalog;
   let cache = [];
+  const catalogRoot = document.getElementById('catalog-materias');
 
   const params = DXCleanApp.getParams();
   const productoFilter = params.producto ? +params.producto : null;
@@ -20,7 +21,6 @@ document.addEventListener('DOMContentLoaded', () => {
       { id: 'ok', label: 'OK', match: m => !m.requiereReabastecimiento }
     ],
     onAdd: () => openQuickForm(null),
-    onRowClick: (item) => openStockPanel(item),
     onRowDblClick: (item) => openEditDialog(item),
     filterFn: (m, q) => {
       if (productoFilter && m.productoIds && !m.productoIds.includes(productoFilter)) return false;
@@ -31,10 +31,14 @@ document.addEventListener('DOMContentLoaded', () => {
       { key: 'nombre', label: 'Materia prima', render: m => `<strong>${DXCleanUI.escapeHtml(m.nombre)}</strong>`, searchValue: m => m.nombre },
       {
         key: 'stockActualKg', label: 'Stock', align: 'right',
-        render: m => `<span class="${m.requiereReabastecimiento ? 'text-warning' : ''}" title="${DXCleanUI.fmtDetail(m.stockActualKg)} Kg">${DXCleanUI.fmtPlant(m.stockActualKg)} Kg</span>`,
+        render: m => `<span class="${m.requiereReabastecimiento ? 'text-warning' : ''}" title="Reorden: ${DXCleanUI.fmtDetail(m.puntoReorden)} Kg">${DXCleanUI.fmtPlant(m.stockActualKg)} Kg</span>`,
         sortValue: m => m.stockActualKg
       },
-      { key: 'puntoReorden', label: 'Reorden', align: 'right', render: m => DXCleanUI.fmtPlant(m.puntoReorden), sortValue: m => m.puntoReorden },
+      {
+        key: 'agregarStock', label: 'Agregar Stock', align: 'right', width: '9rem', sortable: false,
+        render: m => `<input type="number" class="input-touch input-stock-add catalog__inline-input"
+          data-id="${m.id}" step="0.0001" placeholder="0" title="Kg a sumar (+) o restar (−). Enter para confirmar." autocomplete="off">`
+      },
       {
         key: 'estado', label: 'Estado',
         render: m => m.requiereReabastecimiento ? '<span class="badge badge--warning">Reabastecer</span>' : '<span class="badge badge--success">OK</span>',
@@ -43,16 +47,56 @@ document.addEventListener('DOMContentLoaded', () => {
     ],
     rowClass: m => m.requiereReabastecimiento ? 'row-alert' : '',
     actions: [
-      { id: 'plus', label: '+', title: 'Ingreso rápido', onClick: (m) => quickAdjust(m, DXCleanOps.sugeridoAjuste(m) || 50) },
-      { id: 'minus', label: '−', title: 'Salida rápida', onClick: (m) => quickAdjust(m, -10) },
       { id: 'edit', icon: '✎', title: 'Editar datos', onClick: (m) => openEditDialog(m) },
       { id: 'delete', icon: '🗑', title: 'Eliminar', danger: true, onClick: (m) => eliminar(m) }
     ]
   });
 
+  setupStockAddInputs();
   cargar().then(handleDeepLinks);
   DXCleanApp.renderBreadcrumb();
-  DXCleanApp.showPageTip('materias', 'Clic: ajuste rápido · Doble clic: editar datos completos.');
+  DXCleanApp.showPageTip('materias', 'Ingrese Kg en «Agregar Stock» y pulse Enter para confirmar.');
+
+  function setupStockAddInputs() {
+    catalogRoot.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      const input = e.target.closest('.input-stock-add');
+      if (!input) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const qty = parseFloat(input.value);
+      if (!Number.isFinite(qty) || qty === 0) {
+        DXCleanUI.toast('Indique una cantidad distinta de cero.', 'warning');
+        return;
+      }
+      const m = cache.find(x => x.id === +input.dataset.id);
+      if (m) confirmAddStock(m, qty, input);
+    });
+    catalogRoot.addEventListener('click', (e) => {
+      if (e.target.closest('.input-stock-add')) e.stopPropagation();
+    }, true);
+  }
+
+  function confirmAddStock(m, qty, input) {
+    const nuevo = m.stockActualKg + qty;
+    const accion = qty > 0 ? 'Agregar' : 'Descontar';
+    const cant = Math.abs(qty);
+    DXCleanUI.openDialog({
+      title: 'Confirmar ajuste de stock',
+      bodyHtml: `<p>${accion} <strong>${DXCleanUI.fmtPlant(cant)} Kg</strong> en <strong>${DXCleanUI.escapeHtml(m.nombre)}</strong></p>
+        <p class="hint">${DXCleanUI.fmtPlant(m.stockActualKg)} Kg → <strong>${DXCleanUI.fmtPlant(nuevo)} Kg</strong></p>
+        ${nuevo < 0 ? '<p class="text-warning">El stock quedaría negativo. Ajuste la cantidad.</p>' : ''}`,
+      footerHtml: `
+        <button type="button" class="btn btn--secondary" data-dialog-close>Cancelar</button>
+        <button type="button" class="btn btn--primary btn-touch" id="confirm-stock-add" ${nuevo < 0 ? 'disabled' : ''}>Confirmar</button>`
+    });
+    document.getElementById('confirm-stock-add')?.addEventListener('click', async () => {
+      if (await DXCleanOps.ajustarStock(m.id, qty, cargar, 'Agregar stock (tabla)')) {
+        DXCleanUI.closeDialog();
+        input.value = '';
+      }
+    });
+  }
 
   async function cargar() {
     try {
@@ -68,39 +112,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (p.nuevo === '1') openQuickForm(null);
     if (p.ajustar) {
       const m = cache.find(x => x.id === +p.ajustar);
-      if (m) openStockPanel(m, p.sugerido ? +p.sugerido : null);
+      if (m) {
+        const input = catalogRoot.querySelector(`.input-stock-add[data-id="${m.id}"]`);
+        if (input) {
+          input.value = p.sugerido || '';
+          input.focus();
+          input.select();
+        }
+      }
     }
     if (p.stock === 'bajo') catalog.focusSearch();
-  }
-
-  function openStockPanel(m, sugerido = null) {
-    const sug = sugerido ?? DXCleanOps.sugeridoAjuste(m);
-    DXCleanUI.openDrawer({
-      title: m.nombre,
-      bodyHtml: `<div class="stock-panel">
-        <p class="hint">Stock: <strong>${DXCleanUI.fmtPlant(m.stockActualKg)} Kg</strong> · Reorden: ${DXCleanUI.fmtPlant(m.puntoReorden)} Kg</p>
-        <div class="inline-fields inline-fields--compact">
-          <div class="form-group">
-            <label>Ajuste (+/− Kg)</label>
-            <input type="number" id="panel-ajuste" step="0.0001" value="${sug}" class="input-touch" autofocus>
-          </div>
-          <div class="form-group" style="align-self:end">
-            <button type="button" class="btn btn--primary btn-touch" id="panel-aplicar">Aplicar</button>
-          </div>
-        </div>
-        <p class="hint"><button type="button" class="btn btn--ghost btn--sm" id="panel-edit-full">Editar datos completos…</button></p>
-      </div>`,
-      footerHtml: `<button type="button" class="btn btn--secondary" data-drawer-close>Cerrar</button>`
-    });
-    document.querySelector('#app-drawer [data-drawer-close]').onclick = DXCleanUI.closeDrawer;
-    document.getElementById('panel-aplicar').onclick = async () => {
-      const qty = parseFloat(document.getElementById('panel-ajuste').value);
-      if (await DXCleanOps.ajustarStock(m.id, qty, cargar)) DXCleanUI.closeDrawer();
-    };
-    document.getElementById('panel-edit-full').onclick = () => {
-      DXCleanUI.closeDrawer();
-      openEditDialog(m);
-    };
   }
 
   function openQuickForm(item) {
@@ -157,18 +178,13 @@ document.addEventListener('DOMContentLoaded', () => {
             <input type="number" id="mp-reorden" step="0.0001" min="0" value="${m.puntoReorden}">
           </div>
         </div>
-        <p class="hint">Stock actual: <strong>${DXCleanUI.fmtPlant(m.stockActualKg)} Kg</strong> — use el panel rápido (clic en fila) para ajustes.</p>
+        <p class="hint">Stock actual: <strong>${DXCleanUI.fmtPlant(m.stockActualKg)} Kg</strong> — use la columna «Agregar Stock» y Enter para ajustes.</p>
       </form>`,
       footerHtml: `
         <button type="button" class="btn btn--secondary" data-dialog-close>Cancelar</button>
         <button type="button" class="btn btn--primary" id="mp-save">Actualizar</button>`
     });
     document.getElementById('mp-save').onclick = () => guardar(m.id);
-  }
-
-  async function quickAdjust(m, qty) {
-    const label = qty > 0 ? 'Ingreso rápido (+)' : 'Salida rápida (−)';
-    await DXCleanOps.ajustarStock(m.id, qty, cargar, label);
   }
 
   async function guardar(id) {

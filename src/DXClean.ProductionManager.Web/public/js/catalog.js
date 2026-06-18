@@ -214,13 +214,13 @@ const DXCleanCatalog = (() => {
         tbody.querySelectorAll('tr[data-id]').forEach(tr => {
           tr.classList.add('catalog__row-clickable');
           tr.ondblclick = (ev) => {
-            if (ev.target.closest('.row-actions, .catalog__expand-panel')) return;
+            if (ev.target.closest('.row-actions, .catalog__expand-panel, .catalog__inline-input')) return;
             const item = allData.find(x => x[config.idKey || 'id'] === +tr.dataset.id);
             if (config.onRowDblClick) config.onRowDblClick(item);
             else if (item.estado === 1) config.onDblClickPrint?.(item);
           };
           tr.onclick = (ev) => {
-            if (ev.target.closest('.row-actions, .catalog__expand-panel')) return;
+            if (ev.target.closest('.row-actions, .catalog__expand-panel, .catalog__inline-input')) return;
             const item = allData.find(x => x[config.idKey || 'id'] === +tr.dataset.id);
             const id = item[config.idKey || 'id'];
             if (config.renderExpand && config.shouldExpand?.(item)) {
