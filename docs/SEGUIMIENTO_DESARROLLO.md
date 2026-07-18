@@ -2,9 +2,28 @@
 
 > **Documento vivo.** Actualizar este archivo cada vez que se complete una fase, se implemente una funcionalidad nueva o cambien las fases consecuentes planificadas.
 
-**Última actualización:** 2026-06-17  
-**Versión actual del producto:** 1.0  
-**Estado general:** MVP operativo desplegable en Docker — listo para evolución v1.1+
+**Última actualización:** 2026-07-18  
+**Versión actual del producto:** 1.2 Elaboración + UX operador (working tree local)  
+**Estado general:** MVP operativo en Docker — UX 8.4–8.6, Fase 10.0 y documentación Docker integradas en working tree; pendiente commit/PR cuando lo indique el responsable
+
+---
+
+## Cambios locales integrados en working tree
+
+> **Protocolo acordado:** implementar → compuertas (build, tests, Docker) → actualizar este documento → **integrar solo cuando el responsable lo indique**.
+
+| Área | Cambio | Build | Tests | Docker | Repo |
+|------|--------|-------|-------|--------|------|
+| UX 8.4 | Cola unificada, pipeline producción, dialogs | ✅ | ✅ | ✅ | ✅ working tree |
+| UX 8.5 | Fix ajuste stock (`Motivo` opcional API) | ✅ | ✅ | ✅ | ✅ working tree |
+| UX 8.6 | Inventario: columna Agregar Stock, sin columna stock mínimo visible, sin +/- | ✅ | ✅ | ✅ | ✅ working tree |
+| UX 8.6b | Terminología «Stock mínimo» (antes reorden) en UI y alertas | ✅ | ✅ | ✅ | ✅ working tree |
+| Fase 10.0 | Guía de elaboración por volumen, costos adicionales, impresión y tests de dominio | ✅ | ✅ 14/14 | ✅ | ✅ working tree |
+| Docs Docker | README con despliegue Docker Desktop, endpoints, smoke tests y nota Swagger | ✅ | N/A | ✅ | ✅ working tree |
+
+**Smoke test inventario (8.6):** http://localhost:5173/materias-primas.html — columnas: Materia prima · Stock · Agregar Stock · Estado · ✎ 🗑
+
+**Validación 2026-07-18:** `dotnet test DXProductionManager.sln --configuration Release` → 14/14 passing. `docker compose ps` → `dxclean-web`, `dxclean-api` y `dxclean-postgres` arriba; PostgreSQL `healthy`.
 
 ---
 
@@ -95,7 +114,10 @@ Copiar y rellenar al cerrar cada fase:
 | 4.0 | Frontend web HTML/JS (4 páginas) | ✅ Completada | 2026-06-17 |
 | 5.0 | Testing (9 tests: dominio, aplicación, integración E2E) | ✅ Completada | 2026-06-17 |
 | 6.0 | Despliegue Docker completo (API + Web + PostgreSQL) | ✅ Completada | 2026-06-17 |
-| **8.4** | UX operador v1.1 (cola unificada, pipeline producción, dialogs, compacto) | ✅ Completada | 2026-06-17 |
+| **8.4** | UX operador v1.1 (cola unificada, pipeline producción, dialogs, compacto) | ✅ Completada (local) | 2026-06-17 |
+| **8.5** | Fix API ajuste stock (`Motivo` opcional) | ✅ Completada (local) | 2026-06-17 |
+| **8.6** | Inventario simplificado: Agregar Stock inline, stock mínimo solo en edición | ✅ Completada (local) | 2026-06-17 |
+| **10.0** | Elaboración por volumen + costos adicionales + guía imprimible | ✅ Completada (working tree) | 2026-07-18 |
 
 Detalle histórico de etapas 1–6: [STAGES.md](STAGES.md)
 
@@ -119,12 +141,53 @@ Detalle histórico de etapas 1–6: [STAGES.md](STAGES.md)
 | DT-05 | Swagger desactivado en entorno Docker | Bajo (DX) | 7.4 |
 | DT-06 | Sin CI/CD automatizado | Alto (calidad continua) | 9.0 |
 | DT-07 | Sin tests de frontend | Medio | 9.1 |
+| DT-08 | `puntoReorden` (BD) expuesto en UI como **Stock mínimo**; alertas stock bajo usan ese umbral | Bajo | 8.7 |
 
 ---
 
 ## Roadmap — fases consecuentes (v1.1+)
 
+> **Visión de producto v2:** ver [PRODUCTO_V2_PLAN.md](PRODUCTO_V2_PLAN.md) — elaboración por volumen como flujo principal; control por lote reservado a PRO; multi-tenant con modo standalone.
+
+| Fase | Nombre | Prioridad |
+|------|--------|-----------|
+| **10.0** | Guía elaboración + costos adicionales + impresión | ✅ Completada (working tree) |
+| **7.0a–f** | Multi-tenant + branding + auth (revisado) | Alta |
+| **11.0** | PRO: control por lote (reactivar módulo existente) | Post-tenant |
+| **11.1** | PRO: carrito + requisición consolidada (UC-06–UC-11) | Post-tenant |
+
 Las fases están ordenadas por dependencias. **No iniciar una fase sin haber cerrado la anterior** salvo acuerdo explícito del arquitecto.
+
+---
+
+### Fase 10.0 — Elaboración por volumen + costos adicionales
+
+| Campo | Detalle |
+|-------|---------|
+| **Estado** | ✅ Completada (working tree — pendiente commit/PR) |
+| **Prioridad** | Alta (flujo Free principal) |
+| **Líder** | Desarrollador senior + UX |
+| **Apoyo** | BD (migración costos adicionales), Arquitectura (feature flags PRO) |
+
+**Entregables:**
+
+- [x] Guía de elaboración por volumen desde producto y litros requeridos.
+- [x] Cálculo de ingredientes, masa total, costo por materia prima y costo adicional.
+- [x] Entidad y migración para costos adicionales de producto.
+- [x] Endpoint `GET /api/productos/{id}/guia-elaboracion?volumenLitros={valor}`.
+- [x] Pantalla web `elaborar.html` con JS dedicado.
+- [x] Documentación en README para Docker Desktop, endpoints y pruebas de humo.
+- [x] Tests de dominio para `CostoElaboracionCalculator`.
+
+#### Verificación de cierre — Fase 10.0
+- **Fecha:** 2026-07-18
+- **Responsable:** Implementación Fullstack
+- **Build Release:** ✅ (`dotnet test DXProductionManager.sln --configuration Release`)
+- **Tests:** ✅ 14/14 passing
+- **Docker compose:** ✅ `dxclean-web`, `dxclean-api`, `dxclean-postgres` arriba; PostgreSQL `healthy`
+- **Smoke tests:** ✅ Web `http://localhost:5173`; API `http://localhost:8080/api/productos`
+- **Notas:** Swagger sigue deshabilitado en Docker por `ASPNETCORE_ENVIRONMENT=Docker`; documentado en README como deuda DX existente.
+- **Commit / PR:** ⏸️ pendiente — crear cuando indique el responsable
 
 ---
 
@@ -307,6 +370,53 @@ movimientos_inventario
 
 ---
 
+---
+
+### Fase 8.6 — Inventario simplificado (Agregar Stock)
+
+| Campo | Detalle |
+|-------|---------|
+| **Estado** | ✅ Completada (working tree — pendiente commit/PR) |
+| **Prioridad** | Alta (UX operador) |
+| **Líder** | UX + Desarrollador senior |
+
+**Entregables:**
+
+- [x] Eliminar botones +/- de acciones por fila
+- [x] Columna **Agregar Stock** con input decimal; **Enter** → diálogo de confirmación
+- [x] Edición vía ✎: nombre, costo; **Stock mínimo** en opciones avanzadas (colapsado)
+- [x] Terminología operador: **Stock mínimo** (no «Reorden») en alertas y formularios
+- [x] Campo BD `punto_reorden` sin renombrar (evita migración); mapeo solo en etiquetas UI
+- [x] Cache-bust en assets + nginx `no-cache` para JS/CSS
+
+**Fases consecuentes:** 8.0 (historial movimientos)
+
+#### Verificación de cierre — Fase 8.6
+- **Fecha:** 2026-06-17
+- **Responsable:** Implementación UX
+- **Build Release:** ✅
+- **Tests:** 9/9 passing
+- **Docker compose:** ✅
+- **Notas:** Stock mínimo configurable en alta/edición (sección colapsada); tabla sin columna de umbral
+- **Commit / PR:** ⏸️ pendiente — crear cuando indique el responsable
+
+---
+
+### Fase 8.7 — Stock mínimo visible en tabla (opcional)
+
+| Campo | Detalle |
+|-------|---------|
+| **Estado** | 🔲 Pendiente |
+| **Prioridad** | Baja |
+| **Líder** | UX |
+
+**Entregables propuestos:**
+
+- [ ] Mostrar **Stock mínimo** como columna opcional o tooltip en catálogo (sin confundir con Agregar Stock)
+- [ ] Valor por defecto al crear materia prima según categoría de producto
+
+---
+
 ### Fase 8.5 — Pulido UX post-feedback (opcional)
 
 | Campo | Detalle |
@@ -371,6 +481,8 @@ movimientos_inventario
 | 8.1 Estado fórmulas | ● | — | ○ | ● |
 | 8.2 Auditoría | ○ | ● | ● | ○ |
 | 8.3 PDF trazabilidad | ● | ○ | ○ | ● |
+| 8.6 Inventario Agregar Stock | ● | — | ○ | ● |
+| 8.7 Stock mínimo en tabla | — | — | ○ | ● |
 | 9.0 CI/CD | ● | ● | — | — |
 | 9.1 Tests frontend | ● | — | — | ● |
 
@@ -464,4 +576,6 @@ dotnet test DXProductionManager.sln
 
 | Fecha | Versión doc | Cambio | Autor |
 |-------|-------------|--------|-------|
+| 2026-07-18 | 1.2 | Fase 10.0: elaboración por volumen, costos adicionales, guía imprimible; README Docker Desktop y validación 14/14 tests + Docker Compose | — |
+| 2026-06-17 | 1.1 | Fase 8.6: inventario con Agregar Stock inline; terminología Stock mínimo; protocolo integración bajo demanda | — |
 | 2026-06-17 | 1.0 | Creación inicial: inventario v1.0 + roadmap v1.1 (fases 7–9) | — |

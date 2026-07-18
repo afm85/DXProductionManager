@@ -109,6 +109,24 @@ public class ApiIntegrationTests : IAsyncLifetime
         Assert.True(stockFinal < stockInicial);
     }
 
+    [Fact]
+    public async Task GetGuiaElaboracion_RetornaCostosEIngredientes()
+    {
+        var productos = await _client.GetFromJsonAsync<List<ProductoDto>>("/api/productos");
+        Assert.NotNull(productos);
+        var producto = productos!.First(p => p.Ingredientes.Count > 0);
+
+        var response = await _client.GetAsync(
+            $"/api/productos/{producto.Id}/guia-elaboracion?volumenLitros=10");
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+
+        var guia = await response.Content.ReadFromJsonAsync<GuiaElaboracionDto>();
+        Assert.NotNull(guia);
+        Assert.Equal(10m, guia!.VolumenLitros);
+        Assert.NotEmpty(guia.Ingredientes);
+        Assert.True(guia.Costos.CostoTotal >= guia.Costos.CostoMateriasPrimas);
+    }
+
     private async Task<decimal> ObtenerStockAsync(int materiaPrimaId)
     {
         var response = await _client.GetAsync("/api/materiasprimas");

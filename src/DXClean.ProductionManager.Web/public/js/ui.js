@@ -297,10 +297,184 @@ const DXCleanUI = (() => {
     ).join('');
   }
 
+  function attachAutocomplete({
+    root,
+    input,
+    menu,
+    getItems,
+    getCreateSuggestion,
+    getDisplayValue,
+    onSelect,
+    onCreateRequest,
+    onDraft,
+    maxVisible = 8
+  }) {
+    let highlight = -1;
+    let open = false;
+
+    function positionMenu() {
+      const rect = input.getBoundingClientRect();
+      menu.style.position = 'fixed';
+      menu.style.left = `${rect.left}px`;
+      menu.style.width = `${Math.max(rect.width, 240)}px`;
+      menu.style.zIndex = '3500';
+      menu.hidden = false;
+      const menuH = menu.offsetHeight || 160;
+      const spaceBelow = window.innerHeight - rect.bottom;
+      if (spaceBelow >= menuH + 8 || spaceBelow >= rect.top) {
+        menu.style.top = `${rect.bottom + 4}px`;
+        menu.style.bottom = 'auto';
+      } else {
+        menu.style.top = 'auto';
+        menu.style.bottom = `${window.innerHeight - rect.top + 4}px`;
+      }
+    }
+
+    function highlightMatch(text, query) {
+      const q = query.trim();
+      if (!q) return escapeHtml(text);
+      const i = text.toLowerCase().indexOf(q.toLowerCase());
+      if (i < 0) return escapeHtml(text);
+      return `${escapeHtml(text.slice(0, i))}<mark class="mp-ac__mark">${escapeHtml(text.slice(i, i + q.length))}</mark>${escapeHtml(text.slice(i + q.length))}`;
+    }
+
+    function optionCount() {
+      return menu.querySelectorAll('.mp-ac__option').length;
+    }
+
+    function setHighlight(n) {
+      highlight = n;
+      menu.querySelectorAll('.mp-ac__option').forEach((el, i) => {
+        el.classList.toggle('is-highlight', i === highlight);
+        if (i === highlight) el.scrollIntoView({ block: 'nearest' });
+      });
+    }
+
+    function renderMenu() {
+      const query = input.value.trim();
+      const items = getItems(query).slice(0, maxVisible);
+      const create = getCreateSuggestion?.(query) ?? null;
+      const parts = items.map((item, i) => `
+        <button type="button" class="mp-ac__option" data-id="${item.id}" data-opt="${i}" role="option">
+          <span class="mp-ac__option-name">${highlightMatch(item.label, query)}</span>
+          ${item.meta ? `<span class="mp-ac__option-meta">${escapeHtml(item.meta)}</span>` : ''}
+        </button>`);
+
+      if (create) {
+        parts.push(`
+          <button type="button" class="mp-ac__option mp-ac__option--create" data-action="create" data-opt="${items.length}" role="option">
+            <span class="mp-ac__option-name">${escapeHtml(create.label)}</span>
+            ${create.hint ? `<span class="mp-ac__option-meta">${escapeHtml(create.hint)}</span>` : ''}
+          </button>`);
+      }
+
+      if (!parts.length) {
+        menu.innerHTML = '<div class="mp-ac__empty">Sin coincidencias — escriba para buscar o crear</div>';
+      } else {
+        menu.innerHTML = parts.join('');
+      }
+
+      open = true;
+      root.classList.add('is-open');
+      input.setAttribute('aria-expanded', 'true');
+      highlight = -1;
+      positionMenu();
+    }
+
+    function closeMenu(revert = false) {
+      menu.hidden = true;
+      root.classList.remove('is-open');
+      input.setAttribute('aria-expanded', 'false');
+      highlight = -1;
+      open = false;
+      if (revert) input.value = getDisplayValue() || '';
+    }
+
+    function pickOption(el) {
+      if (!el) return;
+      if (el.dataset.action === 'create') {
+        closeMenu(false);
+        onCreateRequest?.(input.value.trim());
+        return;
+      }
+      const id = +el.dataset.id;
+      let item = getItems(input.value.trim()).find(x => x.id === id);
+      if (!item) item = getItems('').find(x => x.id === id);
+      if (item) {
+        input.value = item.label;
+        onSelect(item);
+      }
+      closeMenu(false);
+    }
+
+    function pickHighlighted() {
+      const el = menu.querySelector(`[data-opt="${highlight}"]`);
+      if (el) pickOption(el);
+      else {
+        const first = menu.querySelector('.mp-ac__option');
+        if (first) pickOption(first);
+      }
+    }
+
+    menu.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      const opt = e.target.closest('.mp-ac__option');
+      if (opt) pickOption(opt);
+    });
+
+    input.addEventListener('focus', () => {
+      renderMenu();
+    });
+
+    input.addEventListener('input', () => {
+      renderMenu();
+      root.classList.add('mp-ac--draft');
+      onDraft?.();
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (!open) {
+        if (e.key === 'ArrowDown' || e.key === 'Enter') {
+          renderMenu();
+          e.preventDefault();
+        }
+        return;
+      }
+      const count = optionCount();
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setHighlight(highlight < count - 1 ? highlight + 1 : 0);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setHighlight(highlight > 0 ? highlight - 1 : count - 1);
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (highlight >= 0) pickHighlighted();
+        else pickHighlighted();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closeMenu(true);
+      }
+    });
+
+    input.addEventListener('blur', () => {
+      setTimeout(() => {
+        if (!root.classList.contains('is-open')) return;
+        closeMenu(true);
+      }, 120);
+    });
+
+    const scrollParent = root.closest('.drawer__body') || root.closest('#ingredientes-list');
+    scrollParent?.addEventListener('scroll', () => { if (open) closeMenu(true); }, { passive: true });
+    window.addEventListener('resize', () => { if (open) positionMenu(); });
+
+    return { close: () => closeMenu(true), refresh: renderMenu };
+  }
+
   return {
     fmt, fmtPlant, fmtDetail, escapeHtml, escapeAttr, debounce, toast, toastUndo, setLoading,
     confirmAction, confirmButton, renderSteps, showPanel, estadoLote, emptyState,
     openDrawer, closeDrawer, setDrawerDirty, activateDrawerTab, renderDrawerTabs,
-    openDialog, closeDialog, showLoading
+    openDialog, closeDialog, showLoading, attachAutocomplete
   };
 })();

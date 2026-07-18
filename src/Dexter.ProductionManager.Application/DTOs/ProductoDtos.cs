@@ -32,7 +32,8 @@ public record ProductoCostosDto(
     decimal? CostoFinalProv2,
     decimal? CostoFinalProv3,
     decimal? Adicionales,
-    decimal? MargenObjetivoPct);
+    decimal? MargenObjetivoPct,
+    IReadOnlyList<ProductoCostoAdicionalDto> CostosAdicionales);
 
 public record ProductoDto(
     int Id,
@@ -75,7 +76,8 @@ public record ProductoCostosRequest(
     decimal? CostoFinalProv2,
     decimal? CostoFinalProv3,
     decimal? Adicionales,
-    decimal? MargenObjetivoPct);
+    decimal? MargenObjetivoPct,
+    IReadOnlyList<ProductoCostoAdicionalRequest>? CostosAdicionales);
 
 public record CreateProductoRequest(
     string Nombre,

@@ -72,17 +72,17 @@ El panel refuerza el orden operativo recomendado:
 
 | Acción | Descripción |
 |--------|-------------|
-| Listar catálogo | Tabla con nombre, costo por kg, stock actual, punto de reorden |
+| Listar catálogo | Tabla con nombre, stock actual y estado (sin columna de stock mínimo) |
 | Buscar y ordenar | Búsqueda por texto; orden por columnas |
 | Filtrar | Todas / Stock bajo / Stock OK |
-| Crear materia prima | Nombre, costo/kg, stock inicial, punto de reorden |
-| Editar | Modificar nombre, costo y punto de reorden |
+| Crear materia prima | Nombre, stock inicial; **stock mínimo** y costo en opciones colapsadas |
+| Editar | Nombre, costo; **stock mínimo** (umbral de alerta) en opciones avanzadas |
 | Ajustar stock | Incremento o decremento rápido en kg (+/−) |
 | Eliminar | Solo si la materia prima no está referenciada en fórmulas o lotes |
 
 ### Indicadores visuales
 
-- Barra de nivel de stock respecto al punto de reorden
+- Barra de nivel de stock respecto al **stock mínimo** configurado
 - Destacado visual cuando el stock está por debajo del umbral configurado
 
 ### Enlaces directos (deep links)

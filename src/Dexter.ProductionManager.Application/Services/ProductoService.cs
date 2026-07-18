@@ -91,6 +91,93 @@ public class ProductoService(
         return await ValidarFormulaAsync(ingredientes, ct);
     }
 
+    public async Task<GuiaElaboracionDto> GetGuiaElaboracionAsync(
+        int productoId,
+        decimal volumenLitros,
+        CancellationToken ct = default)
+    {
+        if (volumenLitros <= 0)
+            throw new DomainException("El volumen debe ser mayor que cero.");
+
+        var producto = await repository.GetByIdWithFormulaAsync(productoId, ct)
+            ?? throw new DomainException($"Producto {productoId} no encontrado.");
+
+        if (producto.FormulaDetalles.Count == 0)
+            throw new DomainException("La fórmula no tiene ingredientes.");
+
+        var volRef = producto.VolumenReferenciaLitros > 0 ? producto.VolumenReferenciaLitros : 1m;
+        var masaTotal = FormulaCalculator.CalcularMasaTotalKg(volumenLitros, producto.DensidadTeorica);
+        var volumenMl = volumenLitros * 1000m;
+
+        var costoPorKg = producto.FormulaDetalles
+            .Where(d => d.MateriaPrima is not null)
+            .ToDictionary(d => d.MateriaPrimaId, d => d.MateriaPrima!.CostoPorKg);
+
+        var ingredientesCalc = FormulaCalculator.CalcularIngredientes(producto, volumenLitros);
+        var guiaIngredientes = new List<GuiaIngredienteDto>();
+
+        foreach (var (detalle, kilos) in ingredientesCalc)
+        {
+            var mp = detalle.MateriaPrima!;
+            var (cantReq, unidad) = CostoElaboracionCalculator.FormatearCantidadMateriaPrima(kilos);
+            var gramos = Math.Round(kilos * 1000m, 4);
+            var ml = Math.Round(volumenMl * detalle.Porcentaje / 100m, 4);
+            var costoKg = mp.CostoPorKg;
+            var costoIng = costoKg > 0 ? Math.Round(kilos * costoKg, 4) : (decimal?)null;
+
+            guiaIngredientes.Add(new GuiaIngredienteDto(
+                mp.Id,
+                mp.Nombre,
+                detalle.Porcentaje,
+                kilos,
+                gramos,
+                ml,
+                CostoElaboracionCalculator.EtiquetaUnidad(unidad),
+                cantReq,
+                costoIng,
+                costoKg > 0));
+        }
+
+        var costosAdicionalesLineas = producto.CostosAdicionales.OrderBy(c => c.Orden).ToList();
+        var costoMp = CostoElaboracionCalculator.CalcularCostoMateriasPrimas(producto, volumenLitros, costoPorKg);
+        var lineasAdicionalesCalc = costosAdicionalesLineas.Select(c => new CostoAdicionalCalculadoDto(
+            c.Concepto,
+            c.TipoCalculo,
+            c.Monto,
+            CostoElaboracionCalculator.CalcularCostoAdicionalLinea(c, volumenLitros, volRef))).ToList();
+        var costoAd = lineasAdicionalesCalc.Sum(l => l.CostoCalculado);
+        var costoTotal = CostoElaboracionCalculator.CalcularCostoTotal(costoMp, costoAd);
+        var costoUnitario = CostoElaboracionCalculator.CalcularCostoUnitarioPorLitro(costoTotal, volumenLitros);
+
+        var costos = new CostoElaboracionDto(
+            costoMp,
+            costoAd,
+            costoTotal,
+            costoUnitario,
+            costoUnitario,
+            lineasAdicionalesCalc);
+
+        var procedimientos = producto.Procedimientos
+            .OrderBy(p => p.Paso)
+            .Select(p => new ProcedimientoFabricacionDto(p.Paso, p.Proceso, p.Instruccion))
+            .ToList();
+
+        return new GuiaElaboracionDto(
+            producto.Id,
+            producto.Nombre,
+            producto.Descripcion,
+            producto.Enfoque,
+            producto.UsoRecomendado,
+            volumenLitros,
+            volRef,
+            producto.DensidadTeorica,
+            masaTotal,
+            volumenMl,
+            guiaIngredientes,
+            procedimientos,
+            costos);
+    }
+
     public async Task DeleteAsync(int id, CancellationToken ct = default)
     {
         var producto = await repository.GetByIdWithFormulaAsync(id, ct)
@@ -127,6 +214,7 @@ public class ProductoService(
         ApplyIngredientes(producto, request.Ingredientes);
         ApplyProcedimientos(producto, request.Procedimientos);
         ApplyPrecios(producto, request.PreciosPresentacion);
+        ApplyCostosAdicionales(producto, request.Costos?.CostosAdicionales);
         return producto;
     }
 
@@ -150,6 +238,9 @@ public class ProductoService(
 
         producto.PreciosPresentacion.Clear();
         ApplyPrecios(producto, request.PreciosPresentacion);
+
+        producto.CostosAdicionales.Clear();
+        ApplyCostosAdicionales(producto, request.Costos?.CostosAdicionales);
     }
 
     private static void ApplyCostos(Producto producto, ProductoCostosRequest? costos)
@@ -164,6 +255,25 @@ public class ProductoService(
         producto.CostoFinalProv3 = costos.CostoFinalProv3;
         producto.Adicionales = costos.Adicionales;
         producto.MargenObjetivoPct = costos.MargenObjetivoPct;
+    }
+
+    private static void ApplyCostosAdicionales(
+        Producto producto,
+        IReadOnlyList<ProductoCostoAdicionalRequest>? lineas)
+    {
+        if (lineas is null) return;
+        var orden = 0;
+        foreach (var l in lineas.Where(x => !string.IsNullOrWhiteSpace(x.Concepto)))
+        {
+            producto.CostosAdicionales.Add(new ProductoCostoAdicional
+            {
+                Concepto = l.Concepto.Trim(),
+                Monto = l.Monto,
+                TipoCalculo = l.TipoCalculo,
+                LitrosPorUnidad = l.LitrosPorUnidad,
+                Orden = l.Orden > 0 ? l.Orden : ++orden
+            });
+        }
     }
 
     private static void ApplyIngredientes(Producto producto, IReadOnlyList<FormulaIngredienteRequest> ingredientes)
@@ -243,6 +353,12 @@ public class ProductoService(
                 ParsePreciosVenta(x.PreciosVentaJson)))
             .ToList();
 
+        var costosAdicionales = p.CostosAdicionales
+            .OrderBy(c => c.Orden)
+            .Select(c => new ProductoCostoAdicionalDto(
+                c.Id, c.Concepto, c.Monto, c.TipoCalculo, c.LitrosPorUnidad, c.Orden))
+            .ToList();
+
         var costos = new ProductoCostosDto(
             p.CostoTotalFormula,
             p.CostoProduccionProv1,
@@ -252,7 +368,8 @@ public class ProductoService(
             p.CostoFinalProv2,
             p.CostoFinalProv3,
             p.Adicionales,
-            p.MargenObjetivoPct);
+            p.MargenObjetivoPct,
+            costosAdicionales);
 
         var suma = ingredientes.Sum(i => i.Porcentaje);
         return new ProductoDto(

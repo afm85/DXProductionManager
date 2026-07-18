@@ -48,26 +48,29 @@ const DXCleanOps = (() => {
 
   function priorityTasks(lotes, materias) {
     const tasks = [];
-    lotes.filter(l => l.estado === 2).forEach(l => {
-      tasks.push({
-        priority: 1,
-        type: 'cerrar',
-        icon: '⚙️',
-        title: `${l.codigoLote} — ${l.productoNombre}`,
-        desc: `${DXCleanUI.fmtPlant(l.litrosDeseados)} L · pendiente de cierre`,
-        lote: l
+    const lotesEnabled = typeof DXCleanFeatures !== 'undefined' && DXCleanFeatures.isEnabled('loteControl');
+    if (lotesEnabled) {
+      lotes.filter(l => l.estado === 2).forEach(l => {
+        tasks.push({
+          priority: 1,
+          type: 'cerrar',
+          icon: '⚙️',
+          title: `${l.codigoLote} — ${l.productoNombre}`,
+          desc: `${DXCleanUI.fmtPlant(l.litrosDeseados)} L · pendiente de cierre`,
+          lote: l
+        });
       });
-    });
-    lotes.filter(l => l.estado === 1).forEach(l => {
-      tasks.push({
-        priority: 2,
-        type: 'planificado',
-        icon: '📋',
-        title: `${l.codigoLote} — ${l.productoNombre}`,
-        desc: `${DXCleanUI.fmtPlant(l.litrosDeseados)} L · listo para iniciar`,
-        lote: l
+      lotes.filter(l => l.estado === 1).forEach(l => {
+        tasks.push({
+          priority: 2,
+          type: 'planificado',
+          icon: '📋',
+          title: `${l.codigoLote} — ${l.productoNombre}`,
+          desc: `${DXCleanUI.fmtPlant(l.litrosDeseados)} L · listo para iniciar`,
+          lote: l
+        });
       });
-    });
+    }
     materias.filter(m => m.requiereReabastecimiento).forEach(m => {
       const sug = sugeridoAjuste(m);
       tasks.push({
@@ -75,7 +78,7 @@ const DXCleanOps = (() => {
         type: 'stock',
         icon: '📦',
         title: m.nombre,
-        desc: `Stock ${DXCleanUI.fmtPlant(m.stockActualKg)} Kg · reorden ${DXCleanUI.fmtPlant(m.puntoReorden)} Kg`,
+        desc: `Stock ${DXCleanUI.fmtPlant(m.stockActualKg)} Kg · ${DXCleanLabels.stockMinimo.toLowerCase()} ${DXCleanUI.fmtPlant(m.puntoReorden)} Kg`,
         materia: m,
         sugerido: sug
       });

@@ -56,6 +56,7 @@ public interface IProductoService
     Task<ProductoDto> CreateAsync(CreateProductoRequest request, CancellationToken ct = default);
     Task<ProductoDto> UpdateAsync(int id, UpdateProductoRequest request, CancellationToken ct = default);
     Task<FormulaValidationResult> ValidarFormulaAsync(IReadOnlyList<FormulaIngredienteRequest> ingredientes, CancellationToken ct = default);
+    Task<GuiaElaboracionDto> GetGuiaElaboracionAsync(int productoId, decimal volumenLitros, CancellationToken ct = default);
     Task DeleteAsync(int id, CancellationToken ct = default);
 }
 

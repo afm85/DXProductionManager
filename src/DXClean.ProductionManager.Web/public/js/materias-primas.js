@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
       { key: 'nombre', label: 'Materia prima', render: m => `<strong>${DXCleanUI.escapeHtml(m.nombre)}</strong>`, searchValue: m => m.nombre },
       {
         key: 'stockActualKg', label: 'Stock', align: 'right',
-        render: m => `<span class="${m.requiereReabastecimiento ? 'text-warning' : ''}" title="Reorden: ${DXCleanUI.fmtDetail(m.puntoReorden)} Kg">${DXCleanUI.fmtPlant(m.stockActualKg)} Kg</span>`,
+        render: m => `<span class="${m.requiereReabastecimiento ? 'text-warning' : ''}">${DXCleanUI.fmtPlant(m.stockActualKg)} Kg</span>`,
         sortValue: m => m.stockActualKg
       },
       {
@@ -131,19 +131,17 @@ document.addEventListener('DOMContentLoaded', () => {
           <label>Nombre *</label>
           <input type="text" id="mp-nombre" required autocomplete="off">
         </div>
-        <div class="inline-fields">
-          <div class="form-group">
-            <label>Stock inicial (Kg) *</label>
-            <input type="number" id="mp-stock" step="0.0001" min="0" value="0" class="input-touch">
-          </div>
-          <div class="form-group">
-            <label>Punto reorden (Kg) *</label>
-            <input type="number" id="mp-reorden" step="0.0001" min="0" value="0" class="input-touch">
-          </div>
+        <div class="form-group">
+          <label>Stock inicial (Kg) *</label>
+          <input type="number" id="mp-stock" step="0.0001" min="0" value="0" class="input-touch">
         </div>
         <details class="form-compact__secondary">
-          <summary>Costo y opciones</summary>
+          <summary>${DXCleanLabels.stockMinimo} (alertas)</summary>
           <div class="form-group" style="margin-top:0.75rem">
+            <label for="mp-minimo">${DXCleanLabels.stockMinimo} (Kg)</label>
+            <input type="number" id="mp-minimo" step="0.0001" min="0" value="0" class="input-touch" title="${DXCleanUI.escapeAttr(DXCleanLabels.stockMinimoHint)}">
+          </div>
+          <div class="form-group">
             <label>Costo/Kg ($)</label>
             <input type="number" id="mp-costo" step="0.0001" min="0" value="0">
           </div>
@@ -167,17 +165,19 @@ document.addEventListener('DOMContentLoaded', () => {
           <label>Nombre *</label>
           <input type="text" id="mp-nombre" value="${DXCleanUI.escapeAttr(m.nombre)}">
         </div>
-        <div class="inline-fields">
-          <div class="form-group">
-            <label>Costo/Kg ($)</label>
-            <input type="number" id="mp-costo" step="0.0001" min="0" value="${m.costoPorKg}">
-          </div>
-          <div class="form-group">
-            <label>Punto reorden (Kg)</label>
-            <input type="number" id="mp-reorden" step="0.0001" min="0" value="${m.puntoReorden}">
-          </div>
+        <div class="form-group">
+          <label>Costo/Kg ($)</label>
+          <input type="number" id="mp-costo" step="0.0001" min="0" value="${m.costoPorKg}">
         </div>
-        <p class="hint">Stock actual: <strong>${DXCleanUI.fmtPlant(m.stockActualKg)} Kg</strong> — use la columna «Agregar Stock» y Enter para ajustes.</p>
+        <details class="form-compact__secondary">
+          <summary>Opciones avanzadas</summary>
+          <div class="form-group" style="margin-top:0.75rem">
+            <label for="mp-minimo">${DXCleanLabels.stockMinimo} (Kg)</label>
+            <input type="number" id="mp-minimo" step="0.0001" min="0" value="${m.puntoReorden}" title="${DXCleanUI.escapeAttr(DXCleanLabels.stockMinimoHint)}">
+            <p class="hint">${DXCleanLabels.stockMinimoHint}</p>
+          </div>
+        </details>
+        <p class="hint">Stock actual: <strong>${DXCleanUI.fmtPlant(m.stockActualKg)} Kg</strong> — use «Agregar Stock» + Enter para ajustes.</p>
       </form>`,
       footerHtml: `
         <button type="button" class="btn btn--secondary" data-dialog-close>Cancelar</button>
@@ -191,10 +191,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const nombre = root.querySelector('#mp-nombre').value.trim();
     if (!nombre) { DXCleanUI.toast('Escriba el nombre.', 'warning'); return; }
 
+    const existing = id ? cache.find(x => x.id === id) : null;
+    const minimoEl = root.querySelector('#mp-minimo');
     const payload = {
       nombre,
       costoPorKg: parseFloat(root.querySelector('#mp-costo')?.value) || 0,
-      puntoReorden: parseFloat(root.querySelector('#mp-reorden').value) || 0
+      puntoReorden: minimoEl ? (parseFloat(minimoEl.value) || 0) : (existing?.puntoReorden ?? 0)
     };
 
     try {

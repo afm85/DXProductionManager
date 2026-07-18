@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
+  if (!DXCleanFeatures.guardPage('loteControl', 'elaborar.html')) return;
+
   let productos = [];
   let lotesCache = [];
   let previewData = null;

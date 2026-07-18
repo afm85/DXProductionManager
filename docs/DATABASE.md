@@ -94,7 +94,7 @@ COMMIT;
 
 ## Datos semilla
 
-| Materia Prima | Stock (Kg) | Reorden |
+| Materia Prima | Stock (Kg) | Stock mínimo |
 |---------------|------------|---------|
 | Agua Desionizada | 5000 | 500 |
 | Surfactante Aniónico | 800 | 100 |

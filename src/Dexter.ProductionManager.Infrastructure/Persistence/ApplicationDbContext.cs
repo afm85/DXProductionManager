@@ -11,6 +11,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<FormulaDetalle> FormulaDetalles => Set<FormulaDetalle>();
     public DbSet<ProcedimientoFabricacion> ProcedimientosFabricacion => Set<ProcedimientoFabricacion>();
     public DbSet<ProductoPrecioPresentacion> ProductoPreciosPresentacion => Set<ProductoPrecioPresentacion>();
+    public DbSet<ProductoCostoAdicional> ProductoCostosAdicionales => Set<ProductoCostoAdicional>();
     public DbSet<Lote> Lotes => Set<Lote>();
     public DbSet<LoteIngrediente> LoteIngredientes => Set<LoteIngrediente>();
 
@@ -21,6 +22,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
         ConfigureFormulaDetalle(modelBuilder);
         ConfigureProcedimiento(modelBuilder);
         ConfigurePrecioPresentacion(modelBuilder);
+        ConfigureCostoAdicional(modelBuilder);
         ConfigureLote(modelBuilder);
         ConfigureLoteIngrediente(modelBuilder);
     }
@@ -134,6 +136,27 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 
             entity.HasOne(e => e.Producto)
                 .WithMany(p => p.PreciosPresentacion)
+                .HasForeignKey(e => e.ProductoId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+    }
+
+    private static void ConfigureCostoAdicional(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<ProductoCostoAdicional>(entity =>
+        {
+            entity.ToTable("producto_costos_adicionales");
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.ProductoId).HasColumnName("producto_id");
+            entity.Property(e => e.Concepto).HasColumnName("concepto").HasMaxLength(200).IsRequired();
+            entity.Property(e => e.Monto).HasColumnName("monto").HasColumnType("numeric(18,4)");
+            entity.Property(e => e.TipoCalculo).HasColumnName("tipo_calculo").HasConversion<int>();
+            entity.Property(e => e.LitrosPorUnidad).HasColumnName("litros_por_unidad").HasColumnType("numeric(18,4)");
+            entity.Property(e => e.Orden).HasColumnName("orden");
+
+            entity.HasOne(e => e.Producto)
+                .WithMany(p => p.CostosAdicionales)
                 .HasForeignKey(e => e.ProductoId)
                 .OnDelete(DeleteBehavior.Cascade);
         });

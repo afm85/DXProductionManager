@@ -1,8 +1,16 @@
 /** Utilidades compartidas: URL, atajos, almacenamiento local, breadcrumbs. */
+
+/** Etiquetas de dominio para operadores (campo BD: punto_reorden). */
+const DXCleanLabels = {
+  stockMinimo: 'Stock mínimo',
+  stockMinimoHint: 'Umbral en Kg; por debajo se marca como stock bajo en alertas.'
+};
+
 const DXCleanApp = (() => {
   const PAGE_LABELS = {
     inicio: 'Inicio',
-    lotes: 'Producción',
+    lotes: 'Lotes',
+    elaborar: 'Elaborar',
     materias: 'Inventario',
     formulas: 'Fórmulas'
   };

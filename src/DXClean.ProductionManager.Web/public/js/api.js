@@ -39,6 +39,7 @@ const DXCleanApi = (() => {
     updateProducto: (id, data) => request(`productos/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
     deleteProducto: (id) => request(`productos/${id}`, { method: 'DELETE' }),
     validarFormula: (ingredientes) => request('productos/validar-formula', { method: 'POST', body: JSON.stringify(ingredientes) }),
+    getGuiaElaboracion: (id, litros) => request(`productos/${id}/guia-elaboracion?volumenLitros=${litros}`),
 
     getLotes: () => request('lotes'),
     getLote: (id) => request(`lotes/${id}`),

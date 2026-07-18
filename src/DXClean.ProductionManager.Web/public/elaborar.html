@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elaborar — DXClean Production Manager</title>
+  <link rel="stylesheet" href="css/styles.css?v=10.1">
+</head>
+<body data-page="elaborar">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main">
+      <div class="topbar">
+        <button type="button" id="menu-toggle" class="menu-btn" aria-label="Abrir menú">☰</button>
+        <nav id="breadcrumb" class="breadcrumb" aria-label="Ubicación"></nav>
+      </div>
+
+      <header class="page-header page-toolbar no-print">
+        <div>
+          <h1>Elaborar por volumen</h1>
+          <p>Elija fórmula e indique litros. La guía de fabricación es para planta; los costos se consultan aparte.</p>
+        </div>
+        <div class="page-toolbar__actions">
+          <button type="button" class="btn btn--ghost btn-touch no-print" id="btn-print-costos" disabled>🖨 Imprimir costos</button>
+          <button type="button" class="btn btn--primary btn-touch" id="btn-print" disabled>🖨 Imprimir guía</button>
+        </div>
+      </header>
+
+      <section class="card no-print" style="margin-bottom:1rem">
+        <div class="card__body">
+          <div class="inline-fields elaborar-controls">
+            <div class="form-group">
+              <label for="elab-producto">Fórmula *</label>
+              <select id="elab-producto" class="input-touch"></select>
+            </div>
+            <div class="form-group">
+              <label for="elab-litros">Volumen (L) *</label>
+              <input type="number" id="elab-litros" class="input-touch" step="0.0001" min="0.0001" value="1">
+            </div>
+            <div class="form-group elaborar-presets">
+              <label>Volumen rápido</label>
+              <div class="btn-group">
+                <button type="button" class="btn btn--ghost btn--sm preset-vol" data-litros="1">1 L</button>
+                <button type="button" class="btn btn--ghost btn--sm preset-vol" data-litros="10">10 L</button>
+                <button type="button" class="btn btn--ghost btn--sm preset-vol" data-litros="100">100 L</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="guia-container">
+        <p class="hint no-print">Seleccione fórmula y volumen para generar la guía.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js?v=10.2"></script>
+  <script src="js/features.js?v=10.2"></script>
+  <script src="js/api.js?v=10.2"></script>
+  <script src="js/ui.js?v=10.2"></script>
+  <script src="js/app-core.js?v=10.2"></script>
+  <script src="js/formula-calc.js?v=10.2"></script>
+  <script src="js/layout.js?v=10.2"></script>
+  <script src="js/elaborar.js?v=10.3"></script>
+</body>
+</html>

@@ -1,5 +1,6 @@
 using DXClean.ProductionManager.Application.DTOs;
 using DXClean.ProductionManager.Application.Interfaces;
+using DXClean.ProductionManager.Domain.Exceptions;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DXClean.ProductionManager.Api.Controllers;
@@ -35,6 +36,22 @@ public class ProductosController(IProductoService service) : ControllerBase
         [FromBody] IReadOnlyList<FormulaIngredienteRequest> ingredientes,
         CancellationToken ct)
         => Ok(await service.ValidarFormulaAsync(ingredientes, ct));
+
+    [HttpGet("{id:int}/guia-elaboracion")]
+    public async Task<ActionResult<GuiaElaboracionDto>> GetGuiaElaboracion(
+        int id,
+        [FromQuery] decimal volumenLitros,
+        CancellationToken ct)
+    {
+        try
+        {
+            return Ok(await service.GetGuiaElaboracionAsync(id, volumenLitros, ct));
+        }
+        catch (DomainException ex)
+        {
+            return BadRequest(new { error = ex.Message });
+        }
+    }
 
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id, CancellationToken ct)

@@ -48,6 +48,7 @@ public class ProductoRepository(ApplicationDbContext context) : IProductoReposit
             .ThenInclude(d => d.MateriaPrima)
             .Include(p => p.Procedimientos)
             .Include(p => p.PreciosPresentacion)
+            .Include(p => p.CostosAdicionales)
             .OrderBy(p => p.Nombre)
             .ToListAsync(ct);
 
@@ -57,6 +58,7 @@ public class ProductoRepository(ApplicationDbContext context) : IProductoReposit
             .ThenInclude(d => d.MateriaPrima)
             .Include(p => p.Procedimientos)
             .Include(p => p.PreciosPresentacion)
+            .Include(p => p.CostosAdicionales)
             .FirstOrDefaultAsync(p => p.Id == id, ct);
 
     public async Task<Producto?> GetByNombreAsync(string nombre, CancellationToken ct = default)

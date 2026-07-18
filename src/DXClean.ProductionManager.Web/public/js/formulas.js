@@ -18,6 +18,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let precios = [{ concepto: '', costoReferencia: '', precioMin: '', precioMax: '' }];
 
+  let costosAdicionales = [{ concepto: '', monto: 0, tipoCalculo: 1, litrosPorUnidad: '' }];
+
   let validation = null;
 
 
@@ -104,9 +106,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         actions: [
 
-          { id: 'lote', label: '⚖', title: 'Producir lote', primary: true, onClick: p => {
+          ...(DXCleanFeatures.isEnabled('loteControl') ? [{
+            id: 'lote', label: '⚖', title: 'Producir lote', primary: true, onClick: p => {
+              window.location.href = DXCleanApp.buildUrl('lotes.html', { crear: p.id, litros: DXCleanApp.storageGet('lastLitros', 100) });
+            }
+          }] : []),
 
-            window.location.href = DXCleanApp.buildUrl('lotes.html', { crear: p.id, litros: DXCleanApp.storageGet('lastLitros', 100) });
+          { id: 'elaborar', label: '⚗', title: 'Elaborar por volumen', primary: !DXCleanFeatures.isEnabled('loteControl'), onClick: p => {
+
+            window.location.href = DXCleanApp.buildUrl('elaborar.html', { formula: p.id, litros: p.volumenReferenciaLitros || 1 });
 
           }},
 
@@ -208,6 +216,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const sumaOk = Math.abs(p.sumaPorcentajes - 100) < 0.01;
     const meterCls = sumaOk ? 'percent-meter--ok' : 'percent-meter--bad';
 
+    const elaborarUrl = DXCleanApp.buildUrl('elaborar.html', {
+      formula: p.id,
+      litros: p.volumenReferenciaLitros || DXCleanApp.storageGet('lastElaborarLitros', 1)
+    });
+    const loteBtn = DXCleanFeatures.isEnabled('loteControl')
+      ? `<a href="${DXCleanApp.buildUrl('lotes.html', { crear: p.id, litros: p.volumenReferenciaLitros || DXCleanApp.storageGet('lastLitros', 100) })}" class="btn btn--warning btn-touch">⚖ Producir</a>`
+      : `<a href="${elaborarUrl}" class="btn btn--primary btn-touch">⚗ Elaborar</a>`;
+
     DXCleanUI.openDrawer({
       title: p.nombre,
       wide: true,
@@ -226,7 +242,7 @@ document.addEventListener('DOMContentLoaded', () => {
           Σ ${DXCleanUI.fmtPlant(p.sumaPorcentajes)}%
         </div>
         <button type="button" class="btn btn--secondary" data-drawer-close>Cerrar</button>
-        <a href="${DXCleanApp.buildUrl('lotes.html', { crear: p.id, litros: p.volumenReferenciaLitros || DXCleanApp.storageGet('lastLitros', 100) })}" class="btn btn--warning btn-touch">⚖ Producir</a>
+        ${loteBtn}
         <button type="button" class="btn btn--primary btn-touch" id="btn-switch-edit">Editar receta</button>`
     });
 
@@ -237,8 +253,9 @@ document.addEventListener('DOMContentLoaded', () => {
         DXCleanUI.openDialog({
           title: `Ingredientes — ${p.nombre}`,
           wide: true,
-          bodyHtml: `<table class="data-table"><thead><tr><th>MP</th><th>%</th><th>g</th><th>ml</th></tr></thead><tbody>
-            ${p.ingredientes.map(i => `<tr>
+          bodyHtml: `<table class="data-table"><thead><tr><th>#</th><th>Materia prima</th><th>%</th><th>g</th><th>ml</th></tr></thead><tbody>
+            ${p.ingredientes.map((i, n) => `<tr>
+              <td>${n + 1}</td>
               <td>${DXCleanUI.escapeHtml(i.materiaPrimaNombre)}</td>
               <td>${DXCleanUI.fmtPlant(i.porcentaje)}%</td>
               <td>${DXCleanUI.fmtPlant(DXCleanFormulaCalc.cantidadG(i.porcentaje, p), 2)}</td>
@@ -251,7 +268,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function renderResumenTab(p) {
-    const ing = p.ingredientes.slice(0, 6).map(i => `<tr>
+    const ing = p.ingredientes.slice(0, 6).map((i, n) => `<tr>
+      <td>${n + 1}</td>
       <td>${DXCleanUI.escapeHtml(i.materiaPrimaNombre)}</td>
       <td>${DXCleanUI.fmtPlant(i.porcentaje)}%</td>
       <td>${DXCleanUI.fmtPlant(DXCleanFormulaCalc.cantidadG(i.porcentaje, p), 2)} g</td>
@@ -262,7 +280,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return `
       <div class="ref-banner">${DXCleanFormulaCalc.refLabel(p)} · ${DXCleanUI.fmtPlant(p.densidadTeorica)} Kg/L</div>
       ${p.descripcion ? `<p class="detail-text">${DXCleanUI.escapeHtml(p.descripcion)}</p>` : ''}
-      <table class="data-table data-table--compact"><thead><tr><th>MP</th><th>%</th><th>g</th></tr></thead>
+      <table class="data-table data-table--compact"><thead><tr><th>#</th><th>Materia prima</th><th>%</th><th>g</th></tr></thead>
       <tbody>${ing}</tbody></table>
       ${more}`;
   }
@@ -378,9 +396,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
         ${refBannerHtml(getProductoRef())}
 
-        <div id="ingredientes-list" class="catalog__table-wrap" style="max-height:min(40vh,18rem);padding:0.5rem;margin-bottom:0.5rem"></div>
+        <div id="ingredientes-list" class="catalog__table-wrap" style="max-height:min(40vh,18rem);padding:0;margin-bottom:0.5rem;border:none"></div>
 
-        <button type="button" class="btn btn--ghost btn--sm" id="btn-add-ing">+ Ingrediente</button>
+        <div class="ingredient-toolbar">
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-add-ing">+ Ingrediente</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-create-mp">+ Nueva materia prima</button>
+        </div>
+
+      </section>
+
+
+
+      <section class="editor-section" id="sec-costos-adicionales">
+
+        <h3 class="editor-section__title">Costos adicionales <span class="cell-sub">(envase, mano de obra, etiqueta…)</span></h3>
+
+        <p class="hint" style="margin-bottom:0.75rem">Insumos que no son materia prima. Se suman al costo de MP para calcular el costo unitario ($/L) en la guía de elaboración.</p>
+
+        <div id="costos-adicionales-list"></div>
+
+        <button type="button" class="btn btn--ghost btn--sm" id="btn-add-costo-ad">+ Insumo adicional</button>
 
       </section>
 
@@ -440,6 +475,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
         : [{ concepto: '', costoReferencia: '', precioMin: '', precioMax: '' }];
 
+      const ad = p.costos?.costosAdicionales;
+      costosAdicionales = ad?.length
+        ? ad.map(x => ({
+            concepto: x.concepto,
+            monto: x.monto,
+            tipoCalculo: x.tipoCalculo,
+            litrosPorUnidad: x.litrosPorUnidad ?? ''
+          }))
+        : [{ concepto: '', monto: 0, tipoCalculo: 1, litrosPorUnidad: '' }];
+
     } else {
 
       ingredientes = [{ materiaPrimaId: 0, porcentaje: 0 }];
@@ -447,6 +492,8 @@ document.addEventListener('DOMContentLoaded', () => {
       procedimientos = [{ paso: 1, proceso: '', instruccion: '' }];
 
       precios = [{ concepto: '', costoReferencia: '', precioMin: '', precioMax: '' }];
+
+      costosAdicionales = [{ concepto: '', monto: 0, tipoCalculo: 1, litrosPorUnidad: '' }];
 
     }
 
@@ -490,6 +537,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     renderIngredientes();
 
+    renderCostosAdicionales();
+
     renderProcedimientos();
 
     renderPrecios();
@@ -510,6 +559,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('btn-add-ing').onclick = () => { ingredientes.push({ materiaPrimaId: 0, porcentaje: 0 }); renderIngredientes(); };
 
+    document.getElementById('btn-create-mp').onclick = () => openCreateMateriaPrima(null);
+
     document.getElementById('btn-add-proc').onclick = () => {
 
       const next = procedimientos.length ? Math.max(...procedimientos.map(x => x.paso)) + 1 : 1;
@@ -528,9 +579,245 @@ document.addEventListener('DOMContentLoaded', () => {
 
     };
 
+    document.getElementById('btn-add-costo-ad').onclick = () => {
+
+      costosAdicionales.push({ concepto: '', monto: 0, tipoCalculo: 1, litrosPorUnidad: '' });
+
+      renderCostosAdicionales();
+
+    };
+
   }
 
 
+
+  function renderCostosAdicionales() {
+
+    const container = document.getElementById('costos-adicionales-list');
+
+    if (!container) return;
+
+    container.innerHTML = costosAdicionales.map((c, i) => `
+
+      <div class="costo-ad-row" data-idx="${i}">
+
+        <div class="form-group" style="margin:0"><label>Concepto</label>
+
+          <input type="text" class="cad-concepto" data-idx="${i}" value="${DXCleanUI.escapeAttr(c.concepto)}" placeholder="Ej. Envase, Etiqueta, Mano de obra"></div>
+
+        <div class="form-group" style="margin:0"><label>Monto ($)</label>
+
+          <input type="number" class="cad-monto" data-idx="${i}" step="0.0001" min="0" value="${c.monto}"></div>
+
+        <div class="form-group" style="margin:0"><label>Modo</label>
+
+          <select class="cad-tipo" data-idx="${i}">
+
+            <option value="1" ${c.tipoCalculo === 1 ? 'selected' : ''}>Por litro elaborado</option>
+
+            <option value="2" ${c.tipoCalculo === 2 ? 'selected' : ''}>Por lote de referencia</option>
+
+            <option value="3" ${c.tipoCalculo === 3 ? 'selected' : ''}>Por unidad (envase)</option>
+
+          </select></div>
+
+        <div class="form-group" style="margin:0"><label>L/Lote unidad</label>
+
+          <input type="number" class="cad-litros" data-idx="${i}" step="0.0001" min="0" value="${c.litrosPorUnidad}" placeholder="Solo si por unidad" title="Litros por envase o presentación"></div>
+
+        <button type="button" class="btn btn--secondary btn--sm cad-del" data-idx="${i}" ${costosAdicionales.length <= 1 ? 'disabled' : ''}>✕</button>
+
+      </div>`).join('');
+
+    container.querySelectorAll('.cad-concepto').forEach(el => el.oninput = () => { costosAdicionales[+el.dataset.idx].concepto = el.value; });
+
+    container.querySelectorAll('.cad-monto').forEach(el => el.oninput = () => { costosAdicionales[+el.dataset.idx].monto = parseFloat(el.value) || 0; });
+
+    container.querySelectorAll('.cad-tipo').forEach(el => el.onchange = () => { costosAdicionales[+el.dataset.idx].tipoCalculo = parseInt(el.value, 10); });
+
+    container.querySelectorAll('.cad-litros').forEach(el => el.oninput = () => { costosAdicionales[+el.dataset.idx].litrosPorUnidad = el.value; });
+
+    container.querySelectorAll('.cad-del').forEach(el => el.onclick = () => { costosAdicionales.splice(+el.dataset.idx, 1); renderCostosAdicionales(); });
+
+  }
+
+
+
+  function mpNombre(id) {
+    return materias.find(m => m.id === id)?.nombre || '';
+  }
+
+  function usedMpIds(excludeIdx = -1) {
+    return new Set(
+      ingredientes
+        .map((ing, i) => (i !== excludeIdx && ing.materiaPrimaId > 0 ? ing.materiaPrimaId : 0))
+        .filter(Boolean)
+    );
+  }
+
+  function cantidadHint(ing, ref) {
+    return ing.materiaPrimaId > 0 && ing.porcentaje
+      ? DXCleanFormulaCalc.formatCantidad(ing.porcentaje, ref)
+      : '—';
+  }
+
+  async function refreshMaterias() {
+    materias = await DXCleanApi.getMateriasPrimas();
+  }
+
+  function updateIngredientRow(idx, syncInput = true) {
+    const row = document.querySelector(`.ingredient-row[data-idx="${idx}"]`);
+    if (!row) return;
+    const ing = ingredientes[idx];
+    if (syncInput) {
+      const input = row.querySelector('.mp-ac__input');
+      if (input) input.value = mpNombre(ing.materiaPrimaId);
+    }
+    const hint = row.querySelector('.ing-cantidad-hint');
+    if (hint) hint.textContent = cantidadHint(ing, getProductoRef());
+    row.classList.toggle('ingredient-row--empty', !ing.materiaPrimaId);
+    const ac = row.querySelector('.mp-ac');
+    if (ac) {
+      ac.classList.toggle('mp-ac--empty', !ing.materiaPrimaId);
+      if (ing.materiaPrimaId) ac.classList.remove('mp-ac--draft');
+    }
+  }
+
+  function mpItemsForRow(rowIdx, query) {
+    const used = usedMpIds(rowIdx);
+    const q = query.trim().toLowerCase();
+    return materias
+      .filter(m => {
+        if (used.has(m.id) && m.id !== ingredientes[rowIdx].materiaPrimaId) return false;
+        return !q || m.nombre.toLowerCase().includes(q);
+      })
+      .map(m => ({
+        id: m.id,
+        label: m.nombre,
+        meta: `${DXCleanUI.fmtPlant(m.stockActualKg)} Kg en stock`
+      }));
+  }
+
+  function bindIngredientAutocompletes(container) {
+    container.querySelectorAll('.mp-ac').forEach(root => {
+      const idx = +root.dataset.idx;
+      const input = root.querySelector('.mp-ac__input');
+      const menu = root.querySelector('.mp-ac__menu');
+
+      DXCleanUI.attachAutocomplete({
+        root,
+        input,
+        menu,
+        getItems: (q) => mpItemsForRow(idx, q),
+        getCreateSuggestion: (q) => {
+          const t = q.trim();
+          if (!t) return null;
+          if (materias.some(m => m.nombre.toLowerCase() === t.toLowerCase())) return null;
+          return { label: `+ Crear «${t}»`, hint: 'Registrar en inventario y usar aquí' };
+        },
+        getDisplayValue: () => mpNombre(ingredientes[idx].materiaPrimaId),
+        onDraft: () => {
+          ingredientes[idx].materiaPrimaId = 0;
+          updateIngredientRow(idx, false);
+          validarSuma();
+        },
+        onSelect: (item) => {
+          ingredientes[idx].materiaPrimaId = item.id;
+          root.classList.remove('mp-ac--empty', 'mp-ac--draft');
+          updateIngredientRow(idx);
+          validarSuma();
+        },
+        onCreateRequest: (q) => openCreateMateriaPrima(idx, q)
+      });
+    });
+  }
+
+  function openCreateMateriaPrima(forRowIdx, prefillNombre = '') {
+    DXCleanUI.openDialog({
+      title: 'Nueva materia prima',
+      bodyHtml: `<form id="mp-inline-form" class="form-compact">
+        <div class="form-group">
+          <label for="mp-inline-nombre">Nombre *</label>
+          <input type="text" id="mp-inline-nombre" required autocomplete="off" value="${DXCleanUI.escapeAttr(prefillNombre)}">
+        </div>
+        <div class="form-group">
+          <label for="mp-inline-stock">Stock inicial (Kg)</label>
+          <input type="number" id="mp-inline-stock" step="0.0001" min="0" value="0">
+        </div>
+        <details class="form-compact__secondary">
+          <summary>Opciones</summary>
+          <div class="form-group" style="margin-top:0.75rem">
+            <label for="mp-inline-costo">Costo/Kg ($)</label>
+            <input type="number" id="mp-inline-costo" step="0.0001" min="0" value="0">
+          </div>
+          <div class="form-group">
+            <label for="mp-inline-minimo">${DXCleanLabels.stockMinimo} (Kg)</label>
+            <input type="number" id="mp-inline-minimo" step="0.0001" min="0" value="0">
+          </div>
+        </details>
+        <p class="hint">Quedará disponible de inmediato en el catálogo de ingredientes.</p>
+      </form>`,
+      footerHtml: `
+        <button type="button" class="btn btn--secondary" data-dialog-close>Cancelar</button>
+        <button type="button" class="btn btn--primary" id="mp-inline-save">Registrar y seleccionar</button>`
+    });
+
+    document.getElementById('mp-inline-nombre').focus();
+    document.getElementById('mp-inline-save').onclick = () => saveInlineMateria(forRowIdx);
+  }
+
+  async function saveInlineMateria(forRowIdx) {
+    const nombre = document.getElementById('mp-inline-nombre').value.trim();
+    if (!nombre) {
+      DXCleanUI.toast('Escriba el nombre de la materia prima.', 'warning');
+      return;
+    }
+    if (materias.some(m => m.nombre.toLowerCase() === nombre.toLowerCase())) {
+      DXCleanUI.toast('Ya existe una materia prima con ese nombre. Selecciónela del catálogo.', 'warning');
+      return;
+    }
+
+    const btn = document.getElementById('mp-inline-save');
+    DXCleanUI.setLoading(btn, true);
+    try {
+      const created = await DXCleanApi.createMateriaPrima({
+        nombre,
+        costoPorKg: parseFloat(document.getElementById('mp-inline-costo').value) || 0,
+        puntoReorden: parseFloat(document.getElementById('mp-inline-minimo').value) || 0,
+        stockInicialKg: parseFloat(document.getElementById('mp-inline-stock').value) || 0
+      });
+      await refreshMaterias();
+      DXCleanUI.closeDialog();
+      DXCleanUI.toast(`«${nombre}» registrada en inventario.`, 'success');
+
+      if (forRowIdx != null && ingredientes[forRowIdx]) {
+        ingredientes[forRowIdx].materiaPrimaId = created.id;
+      } else {
+        const emptyIdx = ingredientes.findIndex(i => !i.materiaPrimaId);
+        if (emptyIdx >= 0) {
+          ingredientes[emptyIdx].materiaPrimaId = created.id;
+        } else {
+          ingredientes.push({ materiaPrimaId: created.id, porcentaje: 0 });
+        }
+      }
+      renderIngredientes();
+      validarSuma();
+      const focusIdx = forRowIdx ?? ingredientes.findIndex(i => i.materiaPrimaId === created.id);
+      if (focusIdx >= 0) {
+        setTimeout(() => document.querySelector(`.ingredient-row[data-idx="${focusIdx}"] .ing-pct`)?.focus(), 50);
+      }
+      if (forRowIdx != null) {
+        setTimeout(() => {
+          const input = document.querySelector(`.ingredient-row[data-idx="${forRowIdx}"] .mp-ac__input`);
+          input?.focus();
+        }, 50);
+      }
+    } catch (e) {
+      DXCleanUI.toast(e.message, 'error');
+    } finally {
+      DXCleanUI.setLoading(btn, false);
+    }
+  }
 
   function renderIngredientes() {
 
@@ -540,64 +827,44 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const ref = getProductoRef();
 
-    const opts = materias.map(m => `<option value="${DXCleanUI.escapeAttr(m.nombre)}">`).join('');
-
-    container.innerHTML = ingredientes.map((ing, i) => {
-
-      const cant = ing.materiaPrimaId > 0 && ing.porcentaje ? DXCleanFormulaCalc.formatCantidad(ing.porcentaje, ref) : '—';
-
-      return `<div class="ingredient-row" data-idx="${i}">
-
-        <div class="form-group" style="margin:0"><label>MP</label>
-
-          <input type="text" class="ing-mp-search" data-idx="${i}" list="mp-datalist-${i}" placeholder="Buscar…" value="${ing.materiaPrimaId ? DXCleanUI.escapeAttr(materias.find(m => m.id === ing.materiaPrimaId)?.nombre || '') : ''}">
-
-          <datalist id="mp-datalist-${i}">${opts}</datalist>
-
-          <input type="hidden" class="ing-mp" data-idx="${i}" value="${ing.materiaPrimaId}"></div>
-
-        <div class="form-group" style="margin:0"><label>%</label>
-
-          <input type="number" class="ing-pct" data-idx="${i}" step="0.0001" value="${ing.porcentaje}"></div>
-
+    const rows = ingredientes.map((ing, i) => {
+      const nombre = mpNombre(ing.materiaPrimaId);
+      const cant = cantidadHint(ing, ref);
+      const empty = !ing.materiaPrimaId;
+      return `<div class="ingredient-row ${empty ? 'ingredient-row--empty' : ''}" data-idx="${i}">
+        <span class="ingredient-row__num" aria-hidden="true">${i + 1}</span>
+        <div class="mp-ac ${empty ? 'mp-ac--empty' : ''}" data-idx="${i}">
+          <input type="text" class="mp-ac__input" placeholder="Buscar en inventario…" value="${nombre ? DXCleanUI.escapeAttr(nombre) : ''}" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-label="Materia prima ${i + 1}">
+          <div class="mp-ac__menu" hidden role="listbox"></div>
+        </div>
+        <input type="number" class="ing-pct" data-idx="${i}" step="0.0001" min="0" value="${ing.porcentaje}" aria-label="Porcentaje ingrediente ${i + 1}">
         <div class="ing-cantidad-hint">${cant}</div>
-
-        <button type="button" class="btn btn--secondary btn--sm ing-del" data-idx="${i}" ${ingredientes.length <= 1 ? 'disabled' : ''}>✕</button>
-
+        <button type="button" class="btn btn--secondary btn--sm ing-del" data-idx="${i}" title="Quitar" ${ingredientes.length <= 1 ? 'disabled' : ''}>✕</button>
       </div>`;
-
     }).join('');
 
+    container.innerHTML = `
+      <div class="ingredient-table">
+        <div class="ingredient-table__head">
+          <span>#</span>
+          <span>Materia prima</span>
+          <span>%</span>
+          <span>Cantidad ref.</span>
+          <span></span>
+        </div>
+        ${rows}
+      </div>`;
 
+    bindIngredientAutocompletes(container);
 
-    container.querySelectorAll('.ing-mp-search').forEach(el => {
-
+    container.querySelectorAll('.ing-pct').forEach(el => {
       el.oninput = () => {
-
         const idx = +el.dataset.idx;
-
-        const match = materias.find(m => m.nombre.toLowerCase() === el.value.toLowerCase());
-
-        ingredientes[idx].materiaPrimaId = match?.id ?? 0;
-
-        container.querySelector(`.ing-mp[data-idx="${idx}"]`).value = match?.id ?? 0;
-
-        renderIngredientes();
-
+        ingredientes[idx].porcentaje = parseFloat(el.value) || 0;
+        const row = el.closest('.ingredient-row');
+        row.querySelector('.ing-cantidad-hint').textContent = cantidadHint(ingredientes[idx], getProductoRef());
         validarSuma();
-
       };
-
-    });
-
-    container.querySelectorAll('.ing-pct').forEach(el => el.oninput = () => {
-
-      ingredientes[+el.dataset.idx].porcentaje = parseFloat(el.value) || 0;
-
-      renderIngredientes();
-
-      validarSuma();
-
     });
 
     container.querySelectorAll('.ing-del').forEach(el => el.onclick = () => {
@@ -772,7 +1039,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
         adicionales: null,
 
-        margenObjetivoPct: numOrNull(document.getElementById('margen-obj')?.value)
+        margenObjetivoPct: numOrNull(document.getElementById('margen-obj')?.value),
+
+        costosAdicionales: costosAdicionales.filter(c => c.concepto.trim()).map((c, i) => ({
+
+          concepto: c.concepto.trim(),
+
+          monto: parseFloat(c.monto) || 0,
+
+          tipoCalculo: c.tipoCalculo || 1,
+
+          litrosPorUnidad: c.litrosPorUnidad === '' ? null : parseFloat(c.litrosPorUnidad),
+
+          orden: i + 1
+
+        }))
 
       },
 
@@ -789,6 +1070,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   async function guardar() {
+
+    const sinMp = ingredientes.filter(i => !i.materiaPrimaId);
+    if (sinMp.length) {
+      DXCleanUI.toast('Seleccione una materia prima del catálogo en cada ingrediente.', 'warning');
+      DXCleanApp.scrollToEl('sec-ingredientes');
+      return;
+    }
+
+    const ids = ingredientes.map(i => i.materiaPrimaId);
+    if (new Set(ids).size !== ids.length) {
+      DXCleanUI.toast('No repita la misma materia prima en la fórmula.', 'warning');
+      DXCleanApp.scrollToEl('sec-ingredientes');
+      return;
+    }
 
     if (!validation?.esValida) {
 
@@ -870,7 +1165,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderDetalleHtml(p) {
 
-    const ing = p.ingredientes.map(i => `<tr>
+    const ing = p.ingredientes.map((i, n) => `<tr>
+
+      <td>${n + 1}</td>
 
       <td>${DXCleanUI.escapeHtml(i.materiaPrimaNombre)}</td>
 
@@ -916,7 +1213,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         <div class="catalog__table-wrap" style="max-height:280px">
 
-        <table class="data-table"><thead><tr><th>MP</th><th>%</th><th>g</th><th>ml</th></tr></thead>
+        <table class="data-table"><thead><tr><th>#</th><th>Materia prima</th><th>%</th><th>g</th><th>ml</th></tr></thead>
 
         <tbody>${ing}
 

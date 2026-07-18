@@ -315,6 +315,48 @@ namespace DXClean.ProductionManager.Infrastructure.Persistence.Migrations
                     b.ToTable("productos", (string)null);
                 });
 
+            modelBuilder.Entity("DXClean.ProductionManager.Domain.Entities.ProductoCostoAdicional", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Concepto")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("concepto");
+
+                    b.Property<decimal?>("LitrosPorUnidad")
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("litros_por_unidad");
+
+                    b.Property<decimal>("Monto")
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("monto");
+
+                    b.Property<int>("Orden")
+                        .HasColumnType("integer")
+                        .HasColumnName("orden");
+
+                    b.Property<int>("ProductoId")
+                        .HasColumnType("integer")
+                        .HasColumnName("producto_id");
+
+                    b.Property<int>("TipoCalculo")
+                        .HasColumnType("integer")
+                        .HasColumnName("tipo_calculo");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductoId");
+
+                    b.ToTable("producto_costos_adicionales", (string)null);
+                });
+
             modelBuilder.Entity("DXClean.ProductionManager.Domain.Entities.ProductoPrecioPresentacion", b =>
                 {
                     b.Property<int>("Id")
@@ -430,6 +472,17 @@ namespace DXClean.ProductionManager.Infrastructure.Persistence.Migrations
                     b.Navigation("Producto");
                 });
 
+            modelBuilder.Entity("DXClean.ProductionManager.Domain.Entities.ProductoCostoAdicional", b =>
+                {
+                    b.HasOne("DXClean.ProductionManager.Domain.Entities.Producto", "Producto")
+                        .WithMany("CostosAdicionales")
+                        .HasForeignKey("ProductoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Producto");
+                });
+
             modelBuilder.Entity("DXClean.ProductionManager.Domain.Entities.ProductoPrecioPresentacion", b =>
                 {
                     b.HasOne("DXClean.ProductionManager.Domain.Entities.Producto", "Producto")
@@ -455,6 +508,8 @@ namespace DXClean.ProductionManager.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("DXClean.ProductionManager.Domain.Entities.Producto", b =>
                 {
+                    b.Navigation("CostosAdicionales");
+
                     b.Navigation("FormulaDetalles");
 
                     b.Navigation("Lotes");

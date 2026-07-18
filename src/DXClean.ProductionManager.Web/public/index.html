@@ -1,64 +1,65 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inicio — DXClean Production Manager</title>
-  <link rel="stylesheet" href="css/styles.css">
-</head>
-<body data-page="inicio">
-  <div class="app-shell">
-    <aside id="sidebar" class="sidebar"></aside>
-    <div class="main">
-      <div class="topbar">
-        <button type="button" id="menu-toggle" class="menu-btn" aria-label="Abrir menú">☰</button>
-        <nav id="breadcrumb" class="breadcrumb" aria-label="Ubicación"></nav>
-      </div>
-
-      <header class="page-header">
-        <h1>Centro de operaciones</h1>
-        <p>Cola priorizada del turno. Resuelva pendientes aquí — <kbd>/</kbd> buscar en catálogos · <kbd>Ctrl+↵</kbd> confirmar.</p>
-      </header>
-
-      <section aria-label="Resumen operativo">
-        <div class="grid-3" id="stats-grid">
-          <a href="materias-primas.html" class="card stat-card stat-card--link" id="stat-link-materias">
-            <div class="stat-card__value" id="stat-materias">—</div>
-            <div class="stat-card__label">Materias primas</div>
-          </a>
-          <a href="formulas.html" class="card stat-card stat-card--link" id="stat-link-productos">
-            <div class="stat-card__value" id="stat-productos">—</div>
-            <div class="stat-card__label">Fórmulas activas</div>
-          </a>
-          <a href="lotes.html?estado=2" class="card stat-card stat-card--link" id="stat-link-lotes">
-            <div class="stat-card__value" id="stat-lotes">—</div>
-            <div class="stat-card__label">Lotes en proceso</div>
-          </a>
-        </div>
-      </section>
-
-      <section id="queue-section" class="card card--queue" style="margin-top:1.5rem" hidden>
-        <div class="card__header">
-          <span>Pendientes hoy</span>
-          <span class="cell-sub">Ordenados por urgencia</span>
-        </div>
-        <div class="card__body" id="task-queue"></div>
-      </section>
-
-      <section style="margin-top: 1.5rem;" aria-label="Acciones contextuales">
-        <h2 class="section-heading">Acceso rápido</h2>
-        <div class="grid-2" id="contextual-actions"></div>
-      </section>
-    </div>
-  </div>
-
-  <script src="js/config.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/ui.js"></script>
-  <script src="js/app-core.js"></script>
-  <script src="js/ops-shared.js"></script>
-  <script src="js/layout.js"></script>
-  <script src="js/dashboard.js"></script>
-</body>
-</html>
-
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio — DXClean Production Manager</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="inicio">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main">
+      <div class="topbar">
+        <button type="button" id="menu-toggle" class="menu-btn" aria-label="Abrir menú">☰</button>
+        <nav id="breadcrumb" class="breadcrumb" aria-label="Ubicación"></nav>
+      </div>
+
+      <header class="page-header">
+        <h1>Centro de operaciones</h1>
+        <p>Cola priorizada del turno. Resuelva pendientes aquí — <kbd>/</kbd> buscar en catálogos · <kbd>Ctrl+↵</kbd> confirmar.</p>
+      </header>
+
+      <section aria-label="Resumen operativo">
+        <div class="grid-3" id="stats-grid">
+          <a href="materias-primas.html" class="card stat-card stat-card--link" id="stat-link-materias">
+            <div class="stat-card__value" id="stat-materias">—</div>
+            <div class="stat-card__label">Materias primas</div>
+          </a>
+          <a href="formulas.html" class="card stat-card stat-card--link" id="stat-link-productos">
+            <div class="stat-card__value" id="stat-productos">—</div>
+            <div class="stat-card__label">Fórmulas activas</div>
+          </a>
+          <a href="lotes.html?estado=2" class="card stat-card stat-card--link" id="stat-link-lotes" data-feature-required="loteControl">
+            <div class="stat-card__value" id="stat-lotes">—</div>
+            <div class="stat-card__label">Lotes en proceso</div>
+          </a>
+        </div>
+      </section>
+
+      <section id="queue-section" class="card card--queue" style="margin-top:1.5rem" hidden>
+        <div class="card__header">
+          <span>Pendientes hoy</span>
+          <span class="cell-sub">Ordenados por urgencia</span>
+        </div>
+        <div class="card__body" id="task-queue"></div>
+      </section>
+
+      <section style="margin-top: 1.5rem;" aria-label="Acciones contextuales">
+        <h2 class="section-heading">Acceso rápido</h2>
+        <div class="grid-2" id="contextual-actions"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/config.js?v=10.2"></script>
+  <script src="js/features.js?v=10.2"></script>
+  <script src="js/api.js?v=10.2"></script>
+  <script src="js/ui.js?v=10.2"></script>
+  <script src="js/app-core.js?v=10.2"></script>
+  <script src="js/ops-shared.js?v=10.2"></script>
+  <script src="js/layout.js?v=10.2"></script>
+  <script src="js/dashboard.js?v=10.2"></script>
+</body>
+</html>
+

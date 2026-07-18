@@ -3,16 +3,21 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!sidebar) return;
 
   const page = document.body.dataset.page || 'inicio';
-  const links = [
+  const allLinks = [
     { id: 'inicio', href: 'index.html', icon: '🏠', label: 'Inicio', desc: 'Cola de hoy' },
-    { id: 'lotes', href: 'lotes.html', icon: '⚖️', label: 'Producción', desc: 'Lotes activos' },
+    { id: 'elaborar', href: 'elaborar.html', icon: '⚗️', label: 'Elaborar', desc: 'Guía por volumen' },
     { id: 'materias', href: 'materias-primas.html', icon: '📦', label: 'Inventario', desc: 'Stock MP' },
-    { id: 'formulas', href: 'formulas.html', icon: '🧪', label: 'Fórmulas', desc: 'Recetas' }
+    { id: 'formulas', href: 'formulas.html', icon: '🧪', label: 'Fórmulas', desc: 'Recetas' },
+    {
+      id: 'lotes', href: 'lotes.html', icon: '⚖️', label: 'Lotes', desc: 'Trazabilidad',
+      feature: 'loteControl'
+    }
   ];
 
-  const lastLote = DXCleanApp.storageGet('lastLoteId');
-  const continueHtml = lastLote
-    ? `<a href="${DXCleanApp.buildUrl('lotes.html', { lote: lastLote })}" class="sidebar__continue btn btn--warning btn--sm">↩ Continuar lote</a>`
+  const links = allLinks.filter(l => !l.feature || DXCleanFeatures.isEnabled(l.feature));
+
+  const continueHtml = DXCleanFeatures.isEnabled('loteControl') && DXCleanApp.storageGet('lastLoteId')
+    ? `<a href="${DXCleanApp.buildUrl('lotes.html', { lote: DXCleanApp.storageGet('lastLoteId') })}" class="sidebar__continue btn btn--warning btn--sm">↩ Continuar lote</a>`
     : '';
 
   sidebar.innerHTML = `
@@ -38,6 +43,8 @@ document.addEventListener('DOMContentLoaded', () => {
       <p><strong>Atajos</strong></p>
       <p><kbd>/</kbd> buscar · <kbd>N</kbd> nuevo · <kbd>E</kbd> editar · <kbd>Ctrl+↵</kbd> guardar · <kbd>P</kbd> imprimir</p>
     </div>`;
+
+  DXCleanFeatures.applyDom(sidebar);
 
   const toggle = document.getElementById('menu-toggle');
   if (toggle) {

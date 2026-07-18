@@ -28,5 +28,6 @@ public class Producto
     public ICollection<FormulaDetalle> FormulaDetalles { get; set; } = [];
     public ICollection<ProcedimientoFabricacion> Procedimientos { get; set; } = [];
     public ICollection<ProductoPrecioPresentacion> PreciosPresentacion { get; set; } = [];
+    public ICollection<ProductoCostoAdicional> CostosAdicionales { get; set; } = [];
     public ICollection<Lote> Lotes { get; set; } = [];
 }
